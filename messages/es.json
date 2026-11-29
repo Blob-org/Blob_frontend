@@ -1,0 +1,128 @@
+{
+    "metadata": {
+        "title": "Blob Storage",
+        "description": "Sube archivos y vuelve a descargarlos."
+    },
+    "common": {
+        "loading": "Cargando…",
+        "cancel": "Cancelar",
+        "password": "Contraseña",
+        "code": "Código",
+        "language": "Idioma"
+    },
+    "auth": {
+        "email": "Correo electrónico",
+        "password": "Contraseña",
+        "login": {
+            "title": "Iniciar sesión",
+            "submit": "Iniciar sesión",
+            "busy": "Iniciando sesión…",
+            "switchText": "¿Aún no tienes cuenta?",
+            "switchLink": "Crea una"
+        },
+        "register": {
+            "title": "Crear una cuenta",
+            "submit": "Crear cuenta",
+            "busy": "Creando cuenta…",
+            "switchText": "¿Ya tienes una cuenta?",
+            "switchLink": "Inicia sesión"
+        }
+    },
+    "mfaLogin": {
+        "title": "Autenticación en dos pasos",
+        "totpHint": "Introduce el código de 6 dígitos de tu app de autenticación.",
+        "recoveryHint": "Introduce uno de los códigos de recuperación que guardaste al activar la autenticación en dos pasos. Cada código funciona una vez.",
+        "recoveryLabel": "Código de recuperación",
+        "codeLabel": "Código",
+        "verify": "Verificar",
+        "checking": "Comprobando…",
+        "useApp": "Usar un código de la app",
+        "useRecovery": "Usar un código de recuperación",
+        "back": "Volver a iniciar sesión",
+        "wrongRecovery": "Ese código de recuperación es incorrecto o ya se usó."
+    },
+    "home": {
+        "title": "Tus archivos",
+        "signOut": "Cerrar sesión"
+    },
+    "files": {
+        "limit": "Hasta {size} por archivo. Solo tú puedes ver tus archivos.",
+        "pickLabel": "Archivo para subir",
+        "upload": "Subir un archivo",
+        "uploading": "Subiendo {name}…",
+        "loading": "Cargando archivos…",
+        "empty": "Aún no hay archivos. Sube uno para empezar.",
+        "name": "Nombre",
+        "size": "Tamaño",
+        "type": "Tipo",
+        "uploaded": "Subido",
+        "actions": "Acciones",
+        "download": "Descargar",
+        "preparing": "Preparando…",
+        "delete": "Eliminar",
+        "deleting": "Eliminando…",
+        "confirmDelete": "¿Eliminar «{name}» de forma permanente?",
+        "loadFailed": "No se pudieron cargar tus archivos.",
+        "uploadFailed": "Error al subir el archivo.",
+        "downloadFailed": "No se pudo obtener un enlace de descarga.",
+        "deleteFailed": "No se pudo eliminar el archivo."
+    },
+    "mfa": {
+        "title": "Autenticación en dos pasos",
+        "on": "Activada. Para iniciar sesión necesitas tu contraseña y un código de tu app de autenticación.",
+        "off": "Desactivada. Actívala para que una contraseña robada no baste para iniciar sesión.",
+        "turnOn": "Activar",
+        "turnOffStart": "Desactivar…",
+        "turnOff": "Desactivar",
+        "turningOff": "Desactivando…",
+        "preparing": "Preparando…",
+        "checking": "Comprobando…",
+        "scan": "Escanea este código QR con una app de autenticación (Google Authenticator, 1Password, Authy, …).",
+        "qrAlt": "Código QR para tu app de autenticación",
+        "cantScan": "¿No puedes escanearlo? Introduce esta clave:",
+        "enterCode": "Introduce el código de 6 dígitos que muestra",
+        "enabledTitle": "La autenticación en dos pasos está activada.",
+        "saveCodes": "Guarda estos códigos de recuperación en un lugar seguro. Si pierdes el teléfono, cada uno te permite iniciar sesión una vez. No se volverán a mostrar.",
+        "downloadTxt": "Descargar .txt",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "saved": "Ya los he guardado",
+        "disableHint": "Confirma con tu contraseña y un código de tu app (o un código de recuperación).",
+        "fileHeading": "Códigos de recuperación de Blob Storage",
+        "fileHint": "Cada código funciona una vez, en lugar de un código de tu app.",
+        "failed": "Algo salió mal."
+    },
+    "account": {
+        "title": "Eliminar cuenta",
+        "warning": "Elimina de forma permanente tu cuenta y todos los archivos que subiste. No se puede deshacer.",
+        "start": "Eliminar mi cuenta…",
+        "confirmPassword": "Confirma con tu contraseña",
+        "codeLabel": "Código de tu app de autenticación (o un código de recuperación)",
+        "submit": "Eliminar mi cuenta y mis archivos",
+        "deleting": "Eliminando…",
+        "failed": "No se pudo eliminar tu cuenta."
+    },
+    "errors": {
+        "rate_limited": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
+        "invalid_email": "Usa un correo válido y una contraseña de 8 a 256 caracteres.",
+        "invalid_password_length": "Usa un correo válido y una contraseña de 8 a 256 caracteres.",
+        "email_taken": "Ya existe una cuenta con este correo.",
+        "invalid_credentials": "Correo o contraseña incorrectos.",
+        "mfa_token_expired": "Tu inicio de sesión caducó. Vuelve a introducir tu contraseña.",
+        "invalid_code": "Ese código es incorrecto. Introduce el código actual de tu app.",
+        "wrong_password": "Esa contraseña es incorrecta.",
+        "mfa_already_on": "La autenticación en dos pasos ya está activada.",
+        "mfa_not_on": "La autenticación en dos pasos no está activada.",
+        "mfa_setup_required": "Vuelve a empezar la configuración.",
+        "unauthorized": "Has cerrado sesión. Vuelve a iniciarla.",
+        "session_expired": "Tu sesión ha caducado.",
+        "erase_failed": "No se pudieron borrar tus archivos ahora, así que no se eliminó nada. Inténtalo de nuevo en breve.",
+        "internal_error": "Algo salió mal en el servidor.",
+        "missing_file": "Elige un archivo para subir.",
+        "file_too_large": "Ese archivo es demasiado grande (máx. {size}).",
+        "not_found": "Ese archivo ya no existe.",
+        "storage_unavailable": "El almacenamiento no está disponible ahora. Inténtalo de nuevo en breve.",
+        "upstream_unavailable": "El servicio no está disponible ahora. Inténtalo de nuevo en breve.",
+        "network": "No se puede conectar con el servidor. ¿Está en marcha api_gateway?"
+    }
+}

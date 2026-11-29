@@ -1,0 +1,128 @@
+{
+    "metadata": {
+        "title": "Blob Storage",
+        "description": "Upload files and download them again."
+    },
+    "common": {
+        "loading": "Loading…",
+        "cancel": "Cancel",
+        "password": "Password",
+        "code": "Code",
+        "language": "Language"
+    },
+    "auth": {
+        "email": "Email",
+        "password": "Password",
+        "login": {
+            "title": "Sign in",
+            "submit": "Sign in",
+            "busy": "Signing in…",
+            "switchText": "No account yet?",
+            "switchLink": "Create one"
+        },
+        "register": {
+            "title": "Create an account",
+            "submit": "Create account",
+            "busy": "Creating account…",
+            "switchText": "Already have an account?",
+            "switchLink": "Sign in"
+        }
+    },
+    "mfaLogin": {
+        "title": "Two-factor authentication",
+        "totpHint": "Enter the 6-digit code from your authenticator app.",
+        "recoveryHint": "Enter one of the recovery codes you saved when you turned on two-factor authentication. Each code works once.",
+        "recoveryLabel": "Recovery code",
+        "codeLabel": "Code",
+        "verify": "Verify",
+        "checking": "Checking…",
+        "useApp": "Use a code from your app",
+        "useRecovery": "Use a recovery code",
+        "back": "Back to sign in",
+        "wrongRecovery": "That recovery code is wrong or was already used."
+    },
+    "home": {
+        "title": "Your files",
+        "signOut": "Sign out"
+    },
+    "files": {
+        "limit": "Up to {size} per file. Only you can see your files.",
+        "pickLabel": "File to upload",
+        "upload": "Upload a file",
+        "uploading": "Uploading {name}…",
+        "loading": "Loading files…",
+        "empty": "No files yet. Upload one to get started.",
+        "name": "Name",
+        "size": "Size",
+        "type": "Type",
+        "uploaded": "Uploaded",
+        "actions": "Actions",
+        "download": "Download",
+        "preparing": "Preparing…",
+        "delete": "Delete",
+        "deleting": "Deleting…",
+        "confirmDelete": "Delete \"{name}\" permanently?",
+        "loadFailed": "Couldn't load your files.",
+        "uploadFailed": "Upload failed.",
+        "downloadFailed": "Couldn't get a download link.",
+        "deleteFailed": "Couldn't delete the file."
+    },
+    "mfa": {
+        "title": "Two-factor authentication",
+        "on": "On. Signing in needs your password and a code from your authenticator app.",
+        "off": "Off. Turn it on so a stolen password alone isn't enough to sign in.",
+        "turnOn": "Turn on",
+        "turnOffStart": "Turn off…",
+        "turnOff": "Turn off",
+        "turningOff": "Turning off…",
+        "preparing": "Preparing…",
+        "checking": "Checking…",
+        "scan": "Scan this QR code with an authenticator app (Google Authenticator, 1Password, Authy, …).",
+        "qrAlt": "QR code for your authenticator app",
+        "cantScan": "Can't scan it? Enter this key instead:",
+        "enterCode": "Enter the 6-digit code it shows",
+        "enabledTitle": "Two-factor authentication is on.",
+        "saveCodes": "Save these recovery codes somewhere safe. If you lose your phone, each one signs you in once. They won't be shown again.",
+        "downloadTxt": "Download .txt",
+        "copy": "Copy",
+        "copied": "Copied",
+        "saved": "I've saved them",
+        "disableHint": "Confirm with your password and a code from your app (or a recovery code).",
+        "fileHeading": "Blob storage recovery codes",
+        "fileHint": "Each code works once, in place of a code from your app.",
+        "failed": "Something went wrong."
+    },
+    "account": {
+        "title": "Delete account",
+        "warning": "Permanently deletes your account and every file you uploaded. This can't be undone.",
+        "start": "Delete my account…",
+        "confirmPassword": "Confirm with your password",
+        "codeLabel": "Code from your authenticator app (or a recovery code)",
+        "submit": "Delete my account and files",
+        "deleting": "Deleting…",
+        "failed": "Couldn't delete your account."
+    },
+    "errors": {
+        "rate_limited": "Too many attempts. Wait a minute and try again.",
+        "invalid_email": "Use a valid email and a password of 8 to 256 characters.",
+        "invalid_password_length": "Use a valid email and a password of 8 to 256 characters.",
+        "email_taken": "An account with this email already exists.",
+        "invalid_credentials": "Wrong email or password.",
+        "mfa_token_expired": "Your sign-in expired. Enter your password again.",
+        "invalid_code": "That code is wrong. Enter the current code from your app.",
+        "wrong_password": "That password is wrong.",
+        "mfa_already_on": "Two-factor authentication is already on.",
+        "mfa_not_on": "Two-factor authentication is not on.",
+        "mfa_setup_required": "Start the setup again.",
+        "unauthorized": "You're signed out. Sign in again.",
+        "session_expired": "Your session has expired.",
+        "erase_failed": "Your files couldn't be erased right now, so nothing was deleted. Try again shortly.",
+        "internal_error": "Something went wrong on the server.",
+        "missing_file": "Choose a file to upload.",
+        "file_too_large": "That file is too large (max {size}).",
+        "not_found": "That file doesn't exist anymore.",
+        "storage_unavailable": "Storage is unavailable right now. Try again shortly.",
+        "upstream_unavailable": "The service is unavailable right now. Try again shortly.",
+        "network": "Can't reach the server. Is api_gateway running?"
+    }
+}

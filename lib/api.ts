@@ -40,6 +40,10 @@ export class ApiError extends Error {
         readonly status: number,
         // Set by POST /login/mfa when the sign-in must start over.
         readonly restart = false,
+        // Machine-readable reason, e.g. "invalid_code". The UI shows text
+        // for it in the user's language (lib/errors.ts); `message` is the
+        // server's English text.
+        readonly code?: string,
     ) {
         super(message);
         this.name = "ApiError";
@@ -75,7 +79,12 @@ export function createApi({
             typeof body?.error === "string"
                 ? body.error
                 : `Request failed (${response.status})`;
-        return new ApiError(message, response.status, body?.restart === true);
+        return new ApiError(
+            message,
+            response.status,
+            body?.restart === true,
+            typeof body?.code === "string" ? body.code : undefined,
+        );
     }
 
     async function json<T>(response: Response): Promise<T> {
@@ -121,7 +130,12 @@ export function createApi({
     // out. These start from a fresh token and are sent once.
     async function sendFresh(path: string, init: RequestInit) {
         if (!(await refresh())) {
-            throw new ApiError("Your session has expired.", 401);
+            throw new ApiError(
+                "Your session has expired.",
+                401,
+                false,
+                "session_expired",
+            );
         }
         const response = await send(path, init);
         if (!response.ok) throw await errorFrom(response);

@@ -1,0 +1,128 @@
+{
+    "metadata": {
+        "title": "Blob Storage",
+        "description": "Dateien hochladen und wieder herunterladen."
+    },
+    "common": {
+        "loading": "Wird geladen…",
+        "cancel": "Abbrechen",
+        "password": "Passwort",
+        "code": "Code",
+        "language": "Sprache"
+    },
+    "auth": {
+        "email": "E-Mail",
+        "password": "Passwort",
+        "login": {
+            "title": "Anmelden",
+            "submit": "Anmelden",
+            "busy": "Anmeldung läuft…",
+            "switchText": "Noch kein Konto?",
+            "switchLink": "Jetzt erstellen"
+        },
+        "register": {
+            "title": "Konto erstellen",
+            "submit": "Konto erstellen",
+            "busy": "Konto wird erstellt…",
+            "switchText": "Schon ein Konto?",
+            "switchLink": "Anmelden"
+        }
+    },
+    "mfaLogin": {
+        "title": "Zwei-Faktor-Authentifizierung",
+        "totpHint": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+        "recoveryHint": "Gib einen der Wiederherstellungscodes ein, die du beim Aktivieren der Zwei-Faktor-Authentifizierung gespeichert hast. Jeder Code funktioniert nur einmal.",
+        "recoveryLabel": "Wiederherstellungscode",
+        "codeLabel": "Code",
+        "verify": "Bestätigen",
+        "checking": "Wird geprüft…",
+        "useApp": "Code aus der App verwenden",
+        "useRecovery": "Wiederherstellungscode verwenden",
+        "back": "Zurück zur Anmeldung",
+        "wrongRecovery": "Dieser Wiederherstellungscode ist falsch oder wurde bereits verwendet."
+    },
+    "home": {
+        "title": "Deine Dateien",
+        "signOut": "Abmelden"
+    },
+    "files": {
+        "limit": "Bis zu {size} pro Datei. Nur du kannst deine Dateien sehen.",
+        "pickLabel": "Datei zum Hochladen",
+        "upload": "Datei hochladen",
+        "uploading": "{name} wird hochgeladen…",
+        "loading": "Dateien werden geladen…",
+        "empty": "Noch keine Dateien. Lade eine hoch, um loszulegen.",
+        "name": "Name",
+        "size": "Größe",
+        "type": "Typ",
+        "uploaded": "Hochgeladen",
+        "actions": "Aktionen",
+        "download": "Herunterladen",
+        "preparing": "Wird vorbereitet…",
+        "delete": "Löschen",
+        "deleting": "Wird gelöscht…",
+        "confirmDelete": "„{name}“ endgültig löschen?",
+        "loadFailed": "Deine Dateien konnten nicht geladen werden.",
+        "uploadFailed": "Hochladen fehlgeschlagen.",
+        "downloadFailed": "Download-Link konnte nicht erstellt werden.",
+        "deleteFailed": "Die Datei konnte nicht gelöscht werden."
+    },
+    "mfa": {
+        "title": "Zwei-Faktor-Authentifizierung",
+        "on": "Aktiv. Zum Anmelden brauchst du dein Passwort und einen Code aus deiner Authenticator-App.",
+        "off": "Inaktiv. Aktiviere sie, damit ein gestohlenes Passwort allein nicht zum Anmelden reicht.",
+        "turnOn": "Aktivieren",
+        "turnOffStart": "Deaktivieren…",
+        "turnOff": "Deaktivieren",
+        "turningOff": "Wird deaktiviert…",
+        "preparing": "Wird vorbereitet…",
+        "checking": "Wird geprüft…",
+        "scan": "Scanne diesen QR-Code mit einer Authenticator-App (Google Authenticator, 1Password, Authy, …).",
+        "qrAlt": "QR-Code für deine Authenticator-App",
+        "cantScan": "Scannen klappt nicht? Gib stattdessen diesen Schlüssel ein:",
+        "enterCode": "Gib den angezeigten 6-stelligen Code ein",
+        "enabledTitle": "Die Zwei-Faktor-Authentifizierung ist aktiv.",
+        "saveCodes": "Bewahre diese Wiederherstellungscodes an einem sicheren Ort auf. Wenn du dein Handy verlierst, kannst du dich mit jedem Code einmal anmelden. Sie werden nicht noch einmal angezeigt.",
+        "downloadTxt": ".txt herunterladen",
+        "copy": "Kopieren",
+        "copied": "Kopiert",
+        "saved": "Ich habe sie gespeichert",
+        "disableHint": "Bestätige mit deinem Passwort und einem Code aus deiner App (oder einem Wiederherstellungscode).",
+        "fileHeading": "Blob Storage – Wiederherstellungscodes",
+        "fileHint": "Jeder Code funktioniert einmal anstelle eines Codes aus deiner App.",
+        "failed": "Etwas ist schiefgelaufen."
+    },
+    "account": {
+        "title": "Konto löschen",
+        "warning": "Löscht dein Konto und alle hochgeladenen Dateien endgültig. Das kann nicht rückgängig gemacht werden.",
+        "start": "Mein Konto löschen…",
+        "confirmPassword": "Mit deinem Passwort bestätigen",
+        "codeLabel": "Code aus deiner Authenticator-App (oder ein Wiederherstellungscode)",
+        "submit": "Mein Konto und meine Dateien löschen",
+        "deleting": "Wird gelöscht…",
+        "failed": "Dein Konto konnte nicht gelöscht werden."
+    },
+    "errors": {
+        "rate_limited": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+        "invalid_email": "Verwende eine gültige E-Mail-Adresse und ein Passwort mit 8 bis 256 Zeichen.",
+        "invalid_password_length": "Verwende eine gültige E-Mail-Adresse und ein Passwort mit 8 bis 256 Zeichen.",
+        "email_taken": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
+        "invalid_credentials": "E-Mail oder Passwort ist falsch.",
+        "mfa_token_expired": "Deine Anmeldung ist abgelaufen. Gib dein Passwort erneut ein.",
+        "invalid_code": "Dieser Code ist falsch. Gib den aktuellen Code aus deiner App ein.",
+        "wrong_password": "Dieses Passwort ist falsch.",
+        "mfa_already_on": "Die Zwei-Faktor-Authentifizierung ist bereits aktiv.",
+        "mfa_not_on": "Die Zwei-Faktor-Authentifizierung ist nicht aktiv.",
+        "mfa_setup_required": "Starte die Einrichtung erneut.",
+        "unauthorized": "Du bist abgemeldet. Melde dich erneut an.",
+        "session_expired": "Deine Sitzung ist abgelaufen.",
+        "erase_failed": "Deine Dateien konnten gerade nicht gelöscht werden, daher wurde nichts gelöscht. Versuche es gleich noch einmal.",
+        "internal_error": "Auf dem Server ist etwas schiefgelaufen.",
+        "missing_file": "Wähle eine Datei zum Hochladen aus.",
+        "file_too_large": "Diese Datei ist zu groß (max. {size}).",
+        "not_found": "Diese Datei existiert nicht mehr.",
+        "storage_unavailable": "Der Speicher ist gerade nicht verfügbar. Versuche es gleich noch einmal.",
+        "upstream_unavailable": "Der Dienst ist gerade nicht verfügbar. Versuche es gleich noch einmal.",
+        "network": "Der Server ist nicht erreichbar. Läuft api_gateway?"
+    }
+}

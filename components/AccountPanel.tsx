@@ -1,13 +1,19 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { useAuth } from "@/app/providers";
 import { ApiError, api } from "@/lib/api";
+import { errorCode } from "@/lib/errors";
+import { useErrorText } from "./useErrorText";
 
 // Lets the user erase their account and every file (GDPR right to erasure).
 // Asks for the password again, and a code when MFA is on; auth_service
 // checks both.
 export function AccountPanel() {
+    const t = useTranslations("account");
+    const tCommon = useTranslations("common");
+    const errorText = useErrorText();
     const { deleteAccount, sessionExpired, state } = useAuth();
     const mfaEnabled = state.status === "signedIn" && state.user.mfaEnabled;
     const [open, setOpen] = useState(false);
@@ -24,27 +30,25 @@ export function AccountPanel() {
             // On success the provider signs out and the page leaves.
             await deleteAccount(password, mfaEnabled ? code : undefined);
         } catch (caught) {
+            const code = errorCode(caught);
             if (caught instanceof ApiError && caught.status === 401) {
                 if (!api.isSignedIn) {
                     sessionExpired();
                     return;
                 }
+                // A wrong password or code; auth_service says which.
                 setError(
-                    caught.message === "Invalid code"
-                        ? "That code is wrong. Enter the current code from your app."
-                        : "That password is wrong.",
+                    errorText(
+                        code === "invalid_code"
+                            ? "invalid_code"
+                            : "wrong_password",
+                    ),
                 );
                 setCode("");
             } else if (caught instanceof ApiError && caught.status === 502) {
-                setError(
-                    "Your files couldn't be erased right now, so nothing was deleted. Try again shortly.",
-                );
+                setError(errorText("erase_failed"));
             } else {
-                setError(
-                    caught instanceof ApiError
-                        ? caught.message
-                        : "Couldn't delete your account.",
-                );
+                setError(code ? errorText(code) : t("failed"));
             }
             setBusy(false);
         }
@@ -52,23 +56,20 @@ export function AccountPanel() {
 
     return (
         <section className="card danger-zone">
-            <h2>Delete account</h2>
-            <p className="muted">
-                Permanently deletes your account and every file you uploaded.
-                This can&apos;t be undone.
-            </p>
+            <h2>{t("title")}</h2>
+            <p className="muted">{t("warning")}</p>
             {!open ? (
                 <button
                     type="button"
                     className="secondary danger"
                     onClick={() => setOpen(true)}
                 >
-                    Delete my account…
+                    {t("start")}
                 </button>
             ) : (
                 <form onSubmit={onSubmit}>
                     <label>
-                        Confirm with your password
+                        {t("confirmPassword")}
                         <input
                             type="password"
                             autoComplete="current-password"
@@ -81,8 +82,7 @@ export function AccountPanel() {
                     </label>
                     {mfaEnabled && (
                         <label>
-                            Code from your authenticator app (or a recovery
-                            code)
+                            {t("codeLabel")}
                             <input
                                 autoComplete="one-time-code"
                                 autoCapitalize="none"
@@ -113,7 +113,7 @@ export function AccountPanel() {
                                 setError(null);
                             }}
                         >
-                            Cancel
+                            {tCommon("cancel")}
                         </button>
                         <button
                             type="submit"
@@ -124,7 +124,7 @@ export function AccountPanel() {
                                 (mfaEnabled && code === "")
                             }
                         >
-                            {busy ? "Deleting…" : "Delete my account and files"}
+                            {busy ? t("deleting") : t("submit")}
                         </button>
                     </div>
                 </form>
