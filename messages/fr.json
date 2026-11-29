@@ -1,0 +1,128 @@
+{
+    "metadata": {
+        "title": "Blob Storage",
+        "description": "Envoyez des fichiers et téléchargez-les à nouveau."
+    },
+    "common": {
+        "loading": "Chargement…",
+        "cancel": "Annuler",
+        "password": "Mot de passe",
+        "code": "Code",
+        "language": "Langue"
+    },
+    "auth": {
+        "email": "E-mail",
+        "password": "Mot de passe",
+        "login": {
+            "title": "Se connecter",
+            "submit": "Se connecter",
+            "busy": "Connexion…",
+            "switchText": "Pas encore de compte ?",
+            "switchLink": "Créez-en un"
+        },
+        "register": {
+            "title": "Créer un compte",
+            "submit": "Créer le compte",
+            "busy": "Création du compte…",
+            "switchText": "Vous avez déjà un compte ?",
+            "switchLink": "Se connecter"
+        }
+    },
+    "mfaLogin": {
+        "title": "Authentification à deux facteurs",
+        "totpHint": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+        "recoveryHint": "Saisissez l'un des codes de récupération enregistrés lors de l'activation de l'authentification à deux facteurs. Chaque code ne fonctionne qu'une fois.",
+        "recoveryLabel": "Code de récupération",
+        "codeLabel": "Code",
+        "verify": "Vérifier",
+        "checking": "Vérification…",
+        "useApp": "Utiliser un code de l'application",
+        "useRecovery": "Utiliser un code de récupération",
+        "back": "Retour à la connexion",
+        "wrongRecovery": "Ce code de récupération est incorrect ou a déjà été utilisé."
+    },
+    "home": {
+        "title": "Vos fichiers",
+        "signOut": "Se déconnecter"
+    },
+    "files": {
+        "limit": "Jusqu'à {size} par fichier. Vous seul pouvez voir vos fichiers.",
+        "pickLabel": "Fichier à envoyer",
+        "upload": "Envoyer un fichier",
+        "uploading": "Envoi de {name}…",
+        "loading": "Chargement des fichiers…",
+        "empty": "Aucun fichier pour l'instant. Envoyez-en un pour commencer.",
+        "name": "Nom",
+        "size": "Taille",
+        "type": "Type",
+        "uploaded": "Envoyé le",
+        "actions": "Actions",
+        "download": "Télécharger",
+        "preparing": "Préparation…",
+        "delete": "Supprimer",
+        "deleting": "Suppression…",
+        "confirmDelete": "Supprimer définitivement « {name} » ?",
+        "loadFailed": "Impossible de charger vos fichiers.",
+        "uploadFailed": "L'envoi a échoué.",
+        "downloadFailed": "Impossible d'obtenir un lien de téléchargement.",
+        "deleteFailed": "Impossible de supprimer le fichier."
+    },
+    "mfa": {
+        "title": "Authentification à deux facteurs",
+        "on": "Activée. La connexion nécessite votre mot de passe et un code de votre application d'authentification.",
+        "off": "Désactivée. Activez-la pour qu'un mot de passe volé ne suffise pas à se connecter.",
+        "turnOn": "Activer",
+        "turnOffStart": "Désactiver…",
+        "turnOff": "Désactiver",
+        "turningOff": "Désactivation…",
+        "preparing": "Préparation…",
+        "checking": "Vérification…",
+        "scan": "Scannez ce QR code avec une application d'authentification (Google Authenticator, 1Password, Authy, …).",
+        "qrAlt": "QR code pour votre application d'authentification",
+        "cantScan": "Impossible de le scanner ? Saisissez plutôt cette clé :",
+        "enterCode": "Saisissez le code à 6 chiffres affiché",
+        "enabledTitle": "L'authentification à deux facteurs est activée.",
+        "saveCodes": "Conservez ces codes de récupération en lieu sûr. Si vous perdez votre téléphone, chacun vous permet de vous connecter une fois. Ils ne seront plus affichés.",
+        "downloadTxt": "Télécharger le .txt",
+        "copy": "Copier",
+        "copied": "Copié",
+        "saved": "Je les ai enregistrés",
+        "disableHint": "Confirmez avec votre mot de passe et un code de votre application (ou un code de récupération).",
+        "fileHeading": "Codes de récupération Blob Storage",
+        "fileHint": "Chaque code fonctionne une fois, à la place d'un code de votre application.",
+        "failed": "Une erreur s'est produite."
+    },
+    "account": {
+        "title": "Supprimer le compte",
+        "warning": "Supprime définitivement votre compte et tous les fichiers envoyés. Cette action est irréversible.",
+        "start": "Supprimer mon compte…",
+        "confirmPassword": "Confirmez avec votre mot de passe",
+        "codeLabel": "Code de votre application d'authentification (ou un code de récupération)",
+        "submit": "Supprimer mon compte et mes fichiers",
+        "deleting": "Suppression…",
+        "failed": "Impossible de supprimer votre compte."
+    },
+    "errors": {
+        "rate_limited": "Trop de tentatives. Patientez une minute et réessayez.",
+        "invalid_email": "Utilisez un e-mail valide et un mot de passe de 8 à 256 caractères.",
+        "invalid_password_length": "Utilisez un e-mail valide et un mot de passe de 8 à 256 caractères.",
+        "email_taken": "Un compte existe déjà avec cet e-mail.",
+        "invalid_credentials": "E-mail ou mot de passe incorrect.",
+        "mfa_token_expired": "Votre connexion a expiré. Saisissez à nouveau votre mot de passe.",
+        "invalid_code": "Ce code est incorrect. Saisissez le code actuel de votre application.",
+        "wrong_password": "Ce mot de passe est incorrect.",
+        "mfa_already_on": "L'authentification à deux facteurs est déjà activée.",
+        "mfa_not_on": "L'authentification à deux facteurs n'est pas activée.",
+        "mfa_setup_required": "Recommencez la configuration.",
+        "unauthorized": "Vous êtes déconnecté. Reconnectez-vous.",
+        "session_expired": "Votre session a expiré.",
+        "erase_failed": "Vos fichiers n'ont pas pu être effacés pour le moment, donc rien n'a été supprimé. Réessayez dans un instant.",
+        "internal_error": "Une erreur s'est produite sur le serveur.",
+        "missing_file": "Choisissez un fichier à envoyer.",
+        "file_too_large": "Ce fichier est trop volumineux (max. {size}).",
+        "not_found": "Ce fichier n'existe plus.",
+        "storage_unavailable": "Le stockage est indisponible pour le moment. Réessayez dans un instant.",
+        "upstream_unavailable": "Le service est indisponible pour le moment. Réessayez dans un instant.",
+        "network": "Impossible de joindre le serveur. api_gateway est-il démarré ?"
+    }
+}

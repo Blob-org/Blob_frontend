@@ -1,5 +1,5 @@
 // The languages the UI is translated into. Each needs messages/<locale>.json.
-export const LOCALES = ["en", "es"] as const;
+export const LOCALES = ["en", "es", "de", "fr", "sr"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -10,6 +10,10 @@ export const LOCALE_COOKIE = "locale";
 export const LOCALE_NAMES: Record<Locale, string> = {
     en: "English",
     es: "Español",
+    de: "Deutsch",
+    fr: "Français",
+    // Cyrillic, the official script and what Intl uses for "sr".
+    sr: "Српски",
 };
 
 export function isLocale(value: unknown): value is Locale {

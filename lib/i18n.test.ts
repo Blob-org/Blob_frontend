@@ -39,17 +39,21 @@ test("every locale has the same messages and placeholders as en", async () => {
 
 test("matchAcceptLanguage picks the highest-ranked supported language", () => {
     expect(matchAcceptLanguage("es-ES,es;q=0.9,en;q=0.8")).toBe("es");
-    expect(matchAcceptLanguage("fr-FR,fr;q=0.9,en;q=0.8,es;q=0.7")).toBe("en");
+    expect(matchAcceptLanguage("it-IT,it;q=0.9,en;q=0.8,es;q=0.7")).toBe("en");
+    expect(matchAcceptLanguage("fr-CA,fr;q=0.9,en;q=0.8")).toBe("fr");
+    expect(matchAcceptLanguage("de-AT")).toBe("de");
+    expect(matchAcceptLanguage("sr-Latn-RS,sr;q=0.9")).toBe("sr");
     expect(matchAcceptLanguage("en;q=0.5, es-MX")).toBe("es");
     expect(matchAcceptLanguage("es;q=0, en")).toBe("en");
-    expect(matchAcceptLanguage("fr, de")).toBeNull();
+    expect(matchAcceptLanguage("it, pt")).toBeNull();
     expect(matchAcceptLanguage(null)).toBeNull();
 });
 
 test("resolveLocale prefers the cookie, then the header, then en", () => {
     expect(resolveLocale("es", "en")).toBe("es");
     expect(resolveLocale("xx", "es")).toBe("es");
-    expect(resolveLocale(undefined, "fr")).toBe("en");
+    expect(resolveLocale(undefined, "it")).toBe("en");
+    expect(resolveLocale("sr", "de")).toBe("sr");
 });
 
 test("errorCode prefers the response's code, then its text, then status", () => {
@@ -68,4 +72,7 @@ test("formatBytes uses the locale's decimal separator", () => {
     expect(formatBytes(1536, "es")).toBe("1,5 KB");
     expect(formatBytes(1024 * 1024 * 1.25, "en")).toBe("1.3 MB");
     expect(formatBytes(12345, "es")).toBe("12,1 KB");
+    expect(formatBytes(1536, "de")).toBe("1,5 KB");
+    expect(formatBytes(1536, "fr")).toBe("1,5 KB");
+    expect(formatBytes(1536, "sr")).toBe("1,5 KB");
 });
