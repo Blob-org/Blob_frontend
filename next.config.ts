@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 // Where this server forwards /api/* (api_gateway). Read when the app is
 // built, so the Docker image takes it as a build argument.
@@ -22,4 +23,7 @@ const nextConfig: NextConfig = {
     },
 };
 
-export default nextConfig;
+// Loads i18n/request.ts, which picks the language and its messages.
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+
+export default withNextIntl(nextConfig);

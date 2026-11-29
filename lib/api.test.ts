@@ -347,3 +347,17 @@ test("with an empty baseUrl, calls go to the page's own origin", async () => {
     await api.listFiles();
     expect(calls[0]?.url).toBe("/api/blob/files");
 });
+
+test("errors carry the server's code when it sends one", async () => {
+    const { fetch } = fakeFetch([
+        status(401, {
+            error: "Invalid email or password",
+            code: "invalid_credentials",
+        }),
+    ]);
+    const api = createApi({ baseUrl: "http://gw", fetch });
+    const error = await api.login("me@example.com", "nope").catch((e) => e);
+    expect(error).toBeInstanceOf(ApiError);
+    expect(error.code).toBe("invalid_credentials");
+    expect(error.message).toBe("Invalid email or password");
+});

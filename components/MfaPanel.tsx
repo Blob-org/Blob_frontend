@@ -1,9 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import QRCode from "qrcode";
 import { type FormEvent, useState } from "react";
 import { useAuth } from "@/app/providers";
 import { ApiError, api } from "@/lib/api";
+import { errorCode } from "@/lib/errors";
+import { useErrorText } from "./useErrorText";
 
 type Phase =
     | { step: "idle" }
@@ -19,6 +22,9 @@ const groupInFours = (secret: string) =>
 
 // Turns two-factor authentication (TOTP) on and off.
 export function MfaPanel() {
+    const t = useTranslations("mfa");
+    const tCommon = useTranslations("common");
+    const errorText = useErrorText();
     const auth = useAuth();
     const [phase, setPhase] = useState<Phase>({ step: "idle" });
     const [code, setCode] = useState("");
@@ -39,28 +45,24 @@ export function MfaPanel() {
     }
 
     function report(caught: unknown) {
+        const code = errorCode(caught);
         if (caught instanceof ApiError && caught.status === 401) {
             if (!api.isSignedIn) {
                 auth.sessionExpired();
                 return;
             }
+            // A wrong password or code; auth_service says which.
             setError(
-                caught.message === "Wrong password"
-                    ? "That password is wrong."
-                    : "That code is wrong. Enter the current code from your app.",
+                errorText(
+                    code === "wrong_password"
+                        ? "wrong_password"
+                        : "invalid_code",
+                ),
             );
             setCode("");
             return;
         }
-        if (caught instanceof ApiError && caught.status === 429) {
-            setError("Too many attempts. Wait a minute and try again.");
-            return;
-        }
-        setError(
-            caught instanceof ApiError
-                ? caught.message
-                : "Something went wrong.",
-        );
+        setError(code ? errorText(code) : t("failed"));
     }
 
     async function run(task: () => Promise<void>) {
@@ -110,13 +112,9 @@ export function MfaPanel() {
         });
 
     function download(codes: string[]) {
-        const text = [
-            "Blob storage recovery codes",
-            "Each code works once, in place of a code from your app.",
-            "",
-            ...codes,
-            "",
-        ].join("\n");
+        const text = [t("fileHeading"), t("fileHint"), "", ...codes, ""].join(
+            "\n",
+        );
         const url = URL.createObjectURL(
             new Blob([text], { type: "text/plain" }),
         );
@@ -140,15 +138,11 @@ export function MfaPanel() {
 
     return (
         <section className="card mfa-panel">
-            <h2>Two-factor authentication</h2>
+            <h2>{t("title")}</h2>
 
             {phase.step === "idle" && (
                 <>
-                    <p className="muted">
-                        {enabled
-                            ? "On. Signing in needs your password and a code from your authenticator app."
-                            : "Off. Turn it on so a stolen password alone isn't enough to sign in."}
-                    </p>
+                    <p className="muted">{enabled ? t("on") : t("off")}</p>
                     {errorLine}
                     {enabled ? (
                         <button
@@ -156,11 +150,11 @@ export function MfaPanel() {
                             className="secondary"
                             onClick={() => reset({ step: "disable" })}
                         >
-                            Turn off…
+                            {t("turnOffStart")}
                         </button>
                     ) : (
                         <button type="button" disabled={busy} onClick={start}>
-                            {busy ? "Preparing…" : "Turn on"}
+                            {busy ? t("preparing") : t("turnOn")}
                         </button>
                     )}
                 </>
@@ -170,25 +164,22 @@ export function MfaPanel() {
                 <form onSubmit={confirm}>
                     <ol className="steps">
                         <li>
-                            Scan this QR code with an authenticator app (Google
-                            Authenticator, 1Password, Authy, …).
+                            {t("scan")}
                             <img
                                 className="qr"
                                 src={phase.qr}
-                                alt="QR code for your authenticator app"
+                                alt={t("qrAlt")}
                                 width={200}
                                 height={200}
                             />
-                            <span className="muted">
-                                Can&apos;t scan it? Enter this key instead:
-                            </span>
+                            <span className="muted">{t("cantScan")}</span>
                             <code className="secret">
                                 {groupInFours(phase.secret)}
                             </code>
                         </li>
                         <li>
                             <label>
-                                Enter the 6-digit code it shows
+                                {t("enterCode")}
                                 <input
                                     inputMode="numeric"
                                     autoComplete="one-time-code"
@@ -212,10 +203,10 @@ export function MfaPanel() {
                             disabled={busy}
                             onClick={() => reset({ step: "idle" })}
                         >
-                            Cancel
+                            {tCommon("cancel")}
                         </button>
                         <button type="submit" disabled={busy || code === ""}>
-                            {busy ? "Checking…" : "Turn on"}
+                            {busy ? t("checking") : t("turnOn")}
                         </button>
                     </div>
                 </form>
@@ -224,10 +215,7 @@ export function MfaPanel() {
             {phase.step === "codes" && (
                 <>
                     <p>
-                        <strong>Two-factor authentication is on.</strong> Save
-                        these recovery codes somewhere safe. If you lose your
-                        phone, each one signs you in once. They won&apos;t be
-                        shown again.
+                        <strong>{t("enabledTitle")}</strong> {t("saveCodes")}
                     </p>
                     <ul className="recovery-codes">
                         {phase.codes.map((recoveryCode) => (
@@ -243,17 +231,17 @@ export function MfaPanel() {
                             className="secondary"
                             onClick={() => download(phase.codes)}
                         >
-                            Download .txt
+                            {t("downloadTxt")}
                         </button>
                         <button
                             type="button"
                             className="secondary"
                             onClick={() => copy(phase.codes)}
                         >
-                            {copied ? "Copied" : "Copy"}
+                            {copied ? t("copied") : t("copy")}
                         </button>
                         <button type="button" disabled={busy} onClick={done}>
-                            I&apos;ve saved them
+                            {t("saved")}
                         </button>
                     </div>
                 </>
@@ -261,12 +249,9 @@ export function MfaPanel() {
 
             {phase.step === "disable" && (
                 <form onSubmit={turnOff}>
-                    <p className="muted">
-                        Confirm with your password and a code from your app (or
-                        a recovery code).
-                    </p>
+                    <p className="muted">{t("disableHint")}</p>
                     <label>
-                        Password
+                        {tCommon("password")}
                         <input
                             type="password"
                             autoComplete="current-password"
@@ -278,7 +263,7 @@ export function MfaPanel() {
                         />
                     </label>
                     <label>
-                        Code
+                        {tCommon("code")}
                         <input
                             autoComplete="one-time-code"
                             autoCapitalize="none"
@@ -297,14 +282,14 @@ export function MfaPanel() {
                             disabled={busy}
                             onClick={() => reset({ step: "idle" })}
                         >
-                            Cancel
+                            {tCommon("cancel")}
                         </button>
                         <button
                             type="submit"
                             className="danger"
                             disabled={busy || password === "" || code === ""}
                         >
-                            {busy ? "Turning off…" : "Turn off"}
+                            {busy ? t("turningOff") : t("turnOff")}
                         </button>
                     </div>
                 </form>

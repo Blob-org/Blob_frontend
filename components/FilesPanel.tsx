@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import {
     type ChangeEvent,
     useCallback,
@@ -9,9 +10,14 @@ import {
 } from "react";
 import { useAuth } from "@/app/providers";
 import { ApiError, api, type StoredFile } from "@/lib/api";
+import { errorCode } from "@/lib/errors";
 import { formatBytes, formatDate, MAX_UPLOAD_BYTES } from "@/lib/format";
+import { useErrorText } from "./useErrorText";
 
 export function FilesPanel() {
+    const t = useTranslations("files");
+    const locale = useLocale();
+    const errorText = useErrorText();
     const { sessionExpired } = useAuth();
     const [files, setFiles] = useState<StoredFile[] | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -28,30 +34,23 @@ export function FilesPanel() {
                 sessionExpired();
                 return;
             }
-            if (caught instanceof ApiError && caught.status === 413) {
-                setError(
-                    `That file is too large (max ${formatBytes(MAX_UPLOAD_BYTES)}).`,
-                );
-                return;
-            }
-            if (caught instanceof ApiError && caught.status === 502) {
-                setError(
-                    "Storage is unavailable right now. Try again shortly.",
-                );
-                return;
-            }
-            setError(caught instanceof ApiError ? caught.message : fallback);
+            // Every 502 here comes from storage, whichever hop answered.
+            const code =
+                caught instanceof ApiError && caught.status === 502
+                    ? "storage_unavailable"
+                    : errorCode(caught);
+            setError(code ? errorText(code) : fallback);
         },
-        [sessionExpired],
+        [sessionExpired, errorText],
     );
 
     const load = useCallback(async () => {
         try {
             setFiles(await api.listFiles());
         } catch (caught) {
-            report(caught, "Couldn't load your files.");
+            report(caught, t("loadFailed"));
         }
-    }, [report]);
+    }, [report, t]);
 
     useEffect(() => {
         load();
@@ -63,9 +62,7 @@ export function FilesPanel() {
         if (!file) return;
         setError(null);
         if (file.size > MAX_UPLOAD_BYTES) {
-            setError(
-                `That file is too large (max ${formatBytes(MAX_UPLOAD_BYTES)}).`,
-            );
+            setError(errorText("file_too_large"));
             return;
         }
         setUploading(file.name);
@@ -73,7 +70,7 @@ export function FilesPanel() {
             const stored = await api.uploadFile(file);
             setFiles((current) => [stored, ...(current ?? [])]);
         } catch (caught) {
-            report(caught, "Upload failed.");
+            report(caught, t("uploadFailed"));
         } finally {
             setUploading(null);
         }
@@ -88,14 +85,14 @@ export function FilesPanel() {
             // so the browser saves the file and stays on this page.
             window.location.href = link.url;
         } catch (caught) {
-            report(caught, "Couldn't get a download link.");
+            report(caught, t("downloadFailed"));
         } finally {
             setDownloading(null);
         }
     }
 
     async function onDelete(file: StoredFile) {
-        if (!window.confirm(`Delete "${file.name}" permanently?`)) return;
+        if (!window.confirm(t("confirmDelete", { name: file.name }))) return;
         setError(null);
         setDeleting(file.id);
         try {
@@ -104,7 +101,7 @@ export function FilesPanel() {
                 (current ?? []).filter((f) => f.id !== file.id),
             );
         } catch (caught) {
-            report(caught, "Couldn't delete the file.");
+            report(caught, t("deleteFailed"));
         } finally {
             setDeleting(null);
         }
@@ -114,22 +111,25 @@ export function FilesPanel() {
         <section className="card">
             <div className="toolbar">
                 <p className="muted">
-                    Up to {formatBytes(MAX_UPLOAD_BYTES)} per file. Only you can
-                    see your files.
+                    {t("limit", {
+                        size: formatBytes(MAX_UPLOAD_BYTES, locale),
+                    })}
                 </p>
                 <input
                     ref={input}
                     type="file"
                     hidden
                     onChange={onPick}
-                    aria-label="File to upload"
+                    aria-label={t("pickLabel")}
                 />
                 <button
                     type="button"
                     disabled={uploading !== null}
                     onClick={() => input.current?.click()}
                 >
-                    {uploading ? `Uploading ${uploading}…` : "Upload a file"}
+                    {uploading
+                        ? t("uploading", { name: uploading })
+                        : t("upload")}
                 </button>
             </div>
 
@@ -140,20 +140,18 @@ export function FilesPanel() {
             )}
 
             {files === null ? (
-                <p className="muted">Loading files…</p>
+                <p className="muted">{t("loading")}</p>
             ) : files.length === 0 ? (
-                <p className="empty">
-                    No files yet. Upload one to get started.
-                </p>
+                <p className="empty">{t("empty")}</p>
             ) : (
                 <table className="files">
                     <thead>
                         <tr>
-                            <th>Name</th>
-                            <th className="num">Size</th>
-                            <th>Type</th>
-                            <th>Uploaded</th>
-                            <th aria-label="Actions" />
+                            <th>{t("name")}</th>
+                            <th className="num">{t("size")}</th>
+                            <th>{t("type")}</th>
+                            <th>{t("uploaded")}</th>
+                            <th aria-label={t("actions")} />
                         </tr>
                     </thead>
                     <tbody>
@@ -163,11 +161,11 @@ export function FilesPanel() {
                                     {file.name}
                                 </td>
                                 <td className="num">
-                                    {formatBytes(file.size)}
+                                    {formatBytes(file.size, locale)}
                                 </td>
                                 <td className="muted">{file.type}</td>
                                 <td className="muted">
-                                    {formatDate(file.createdAt)}
+                                    {formatDate(file.createdAt, locale)}
                                 </td>
                                 <td className="actions">
                                     <button
@@ -177,8 +175,8 @@ export function FilesPanel() {
                                         onClick={() => onDownload(file)}
                                     >
                                         {downloading === file.id
-                                            ? "Preparing…"
-                                            : "Download"}
+                                            ? t("preparing")
+                                            : t("download")}
                                     </button>
                                     <button
                                         type="button"
@@ -187,8 +185,8 @@ export function FilesPanel() {
                                         onClick={() => onDelete(file)}
                                     >
                                         {deleting === file.id
-                                            ? "Deleting…"
-                                            : "Delete"}
+                                            ? t("deleting")
+                                            : t("delete")}
                                     </button>
                                 </td>
                             </tr>

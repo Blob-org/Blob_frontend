@@ -1,8 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { useAuth } from "@/app/providers";
 import { ApiError } from "@/lib/api";
+import { errorCode } from "@/lib/errors";
+import { useErrorText } from "./useErrorText";
 
 // The second login step for users with MFA on: a code from the authenticator
 // app, or one of the recovery codes.
@@ -14,6 +17,8 @@ export function MfaCodeForm({
     // Back to the password step, with a message to show there.
     onRestart(message: string | null): void;
 }) {
+    const t = useTranslations("mfaLogin");
+    const errorText = useErrorText();
     const { completeMfa } = useAuth();
     const [recovery, setRecovery] = useState(false);
     const [code, setCode] = useState("");
@@ -29,38 +34,29 @@ export function MfaCodeForm({
             await completeMfa(mfaToken, code);
         } catch (caught) {
             setBusy(false);
+            const code = errorCode(caught);
             if (caught instanceof ApiError && caught.restart) {
-                onRestart("Your sign-in expired. Enter your password again.");
-            } else if (caught instanceof ApiError && caught.status === 401) {
+                onRestart(errorText("mfa_token_expired"));
+            } else if (code === "invalid_code" || code === "unauthorized") {
                 setError(
-                    recovery
-                        ? "That recovery code is wrong or was already used."
-                        : "That code is wrong. Enter the current code from your app.",
+                    recovery ? t("wrongRecovery") : errorText("invalid_code"),
                 );
                 setCode("");
-            } else if (caught instanceof ApiError && caught.status === 429) {
-                setError("Too many attempts. Wait a minute and try again.");
             } else {
-                setError(
-                    caught instanceof ApiError
-                        ? caught.message
-                        : "Can't reach the server. Is api_gateway running?",
-                );
+                setError(errorText(code ?? "internal_error"));
             }
         }
     }
 
     return (
         <form className="card auth-card" onSubmit={onSubmit}>
-            <h1>Two-factor authentication</h1>
+            <h1>{t("title")}</h1>
             <p className="muted">
-                {recovery
-                    ? "Enter one of the recovery codes you saved when you turned on two-factor authentication. Each code works once."
-                    : "Enter the 6-digit code from your authenticator app."}
+                {recovery ? t("recoveryHint") : t("totpHint")}
             </p>
             {recovery ? (
                 <label key="recovery">
-                    Recovery code
+                    {t("recoveryLabel")}
                     <input
                         name="code"
                         autoComplete="off"
@@ -74,7 +70,7 @@ export function MfaCodeForm({
                 </label>
             ) : (
                 <label key="totp">
-                    Code
+                    {t("codeLabel")}
                     <input
                         name="code"
                         inputMode="numeric"
@@ -96,7 +92,7 @@ export function MfaCodeForm({
                 </p>
             )}
             <button type="submit" disabled={busy || code.trim() === ""}>
-                {busy ? "Checking…" : "Verify"}
+                {busy ? t("checking") : t("verify")}
             </button>
             <div className="auth-links">
                 <button
@@ -108,16 +104,14 @@ export function MfaCodeForm({
                         setError(null);
                     }}
                 >
-                    {recovery
-                        ? "Use a code from your app"
-                        : "Use a recovery code"}
+                    {recovery ? t("useApp") : t("useRecovery")}
                 </button>
                 <button
                     type="button"
                     className="link"
                     onClick={() => onRestart(null)}
                 >
-                    Back to sign in
+                    {t("back")}
                 </button>
             </div>
         </form>

@@ -322,3 +322,18 @@ label {
         max-width: 160px;
     }
 }
+
+/* The language switcher: a compact label + select on one line. */
+label.language {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+    font-size: 0.875rem;
+}
+
+label.language select {
+    font: inherit;
+    padding: 0.125rem 0.25rem;
+    width: auto;
+}

@@ -2,47 +2,19 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useState } from "react";
 import { useAuth } from "@/app/providers";
-import { ApiError } from "@/lib/api";
+import { errorCode } from "@/lib/errors";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MfaCodeForm } from "./MfaCodeForm";
+import { useErrorText } from "./useErrorText";
 
-const COPY = {
-    login: {
-        title: "Sign in",
-        submit: "Sign in",
-        busy: "Signing in…",
-        switchText: "No account yet?",
-        switchLink: "Create one",
-        switchHref: "/register",
-    },
-    register: {
-        title: "Create an account",
-        submit: "Create account",
-        busy: "Creating account…",
-        switchText: "Already have an account?",
-        switchLink: "Sign in",
-        switchHref: "/login",
-    },
-} as const;
-
-function messageFor(error: unknown, mode: "login" | "register") {
-    if (error instanceof ApiError) {
-        if (error.status === 401) return "Wrong email or password.";
-        if (error.status === 409)
-            return "An account with this email already exists.";
-        if (error.status === 429)
-            return "Too many attempts. Wait a minute and try again.";
-        if (error.status === 400 && mode === "register") {
-            return "Use a valid email and a password of 8 to 256 characters.";
-        }
-        return error.message;
-    }
-    return "Can't reach the server. Is api_gateway running?";
-}
+const SWITCH_HREF = { login: "/register", register: "/login" } as const;
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
-    const copy = COPY[mode];
+    const t = useTranslations("auth");
+    const errorText = useErrorText();
     const auth = useAuth();
     const router = useRouter();
     const [error, setError] = useState<string | null>(null);
@@ -69,7 +41,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 await auth.register(email, password);
             }
         } catch (caught) {
-            setError(messageFor(caught, mode));
+            setError(errorText(errorCode(caught) ?? "internal_error"));
         } finally {
             setBusy(false);
         }
@@ -92,9 +64,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     return (
         <main className="auth-page">
             <form className="card auth-card" onSubmit={onSubmit}>
-                <h1>{copy.title}</h1>
+                <h1>{t(`${mode}.title`)}</h1>
                 <label>
-                    Email
+                    {t("email")}
                     <input
                         name="email"
                         type="email"
@@ -103,7 +75,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                     />
                 </label>
                 <label>
-                    Password
+                    {t("password")}
                     <input
                         name="password"
                         type="password"
@@ -123,12 +95,15 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                     </p>
                 )}
                 <button type="submit" disabled={busy}>
-                    {busy ? copy.busy : copy.submit}
+                    {busy ? t(`${mode}.busy`) : t(`${mode}.submit`)}
                 </button>
                 <p className="muted">
-                    {copy.switchText}{" "}
-                    <Link href={copy.switchHref}>{copy.switchLink}</Link>
+                    {t(`${mode}.switchText`)}{" "}
+                    <Link href={SWITCH_HREF[mode]}>
+                        {t(`${mode}.switchLink`)}
+                    </Link>
                 </p>
+                <LanguageSwitcher />
             </form>
         </main>
     );

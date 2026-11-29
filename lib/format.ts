@@ -1,20 +1,23 @@
 const UNITS = ["B", "KB", "MB", "GB"];
 
-// 1536 -> "1.5 KB". Powers of 1024, one decimal above bytes.
-export function formatBytes(bytes: number): string {
+// 1536 -> "1.5 KB" (or "1,5 KB" in "es"). Powers of 1024, one decimal above
+// bytes, with the locale's decimal separator.
+export function formatBytes(bytes: number, locale = "en"): string {
     let value = bytes;
     let unit = 0;
     while (value >= 1024 && unit < UNITS.length - 1) {
         value /= 1024;
         unit++;
     }
-    return unit === 0
-        ? `${value} B`
-        : `${value.toFixed(1).replace(/\.0$/, "")} ${UNITS[unit]}`;
+    const number = new Intl.NumberFormat(locale, {
+        maximumFractionDigits: unit === 0 ? 0 : 1,
+        useGrouping: false,
+    }).format(value);
+    return `${number} ${UNITS[unit]}`;
 }
 
-export function formatDate(iso: string): string {
-    return new Date(iso).toLocaleString(undefined, {
+export function formatDate(iso: string, locale = "en"): string {
+    return new Date(iso).toLocaleString(locale, {
         dateStyle: "medium",
         timeStyle: "short",
     });
