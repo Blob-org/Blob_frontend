@@ -56,11 +56,12 @@ test("resolveLocale prefers the cookie, then the header, then en", () => {
     expect(resolveLocale("sr", "de")).toBe("sr");
 });
 
-test("errorCode prefers the response's code, then its text, then status", () => {
+test("errorCode prefers the response's code, then its status", () => {
     expect(errorCode(new ApiError("x", 401, false, "wrong_password"))).toBe(
         "wrong_password",
     );
-    expect(errorCode(new ApiError("Invalid code", 401))).toBe("invalid_code");
+    // The English text alone means nothing to the UI.
+    expect(errorCode(new ApiError("Invalid code", 401))).toBeNull();
     expect(errorCode(new ApiError("File is larger than 5 bytes", 413))).toBe(
         "file_too_large",
     );
