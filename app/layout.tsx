@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+// Fonts are self-hosted from npm, so builds don't need Google Fonts.
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "./tokens.css";
 import "./globals.css";
 import { AuthProvider } from "./providers";
 

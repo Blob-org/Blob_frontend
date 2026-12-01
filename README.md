@@ -74,7 +74,8 @@ The cookie is set on this app's own address (auth_service's response passes back
 | `lib/api.ts` | `createApi()`: every call to the gateway, token handling, refresh-and-retry. |
 | `lib/format.ts` | Byte and date formatting, upload limit. |
 | `lib/api.test.ts` | Tests for the API client with a scripted `fetch`. |
-| `app/globals.css` | All styles, with light and dark themes. |
+| `app/tokens.css` | Design tokens (colour with light and dark themes, spacing, radius, shadows, type) from the Blob Design System Figma file. Change values there first, then here; names match the Figma variables' code syntax. |
+| `app/globals.css` | All styles, built only from the tokens in `tokens.css`. |
 | `Dockerfile`, `compose.yaml` | Standalone Next.js image and the local Docker stack. |
 
 ## Checks
