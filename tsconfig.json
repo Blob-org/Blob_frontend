@@ -24,6 +24,7 @@
   },
   "include": [
     "next-env.d.ts",
+    ".claude/hooks/**/*.ts",
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
