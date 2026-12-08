@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Pre-commit review
+
+Before committing, stage the change and run the `review-changes` skill with the argument `staged`; fix any Blockers it reports first. A hook in `.claude/settings.json` blocks `git commit` until the staged changes have passed that review.
