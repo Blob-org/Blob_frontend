@@ -131,6 +131,7 @@
         "upstream_unavailable": "El servicio no está disponible ahora. Inténtalo de nuevo en breve.",
         "network": "No se puede conectar con el servidor. ¿Está en marcha api_gateway?",
         "upload_expired": "Esa subida caducó. Vuelve a empezarla.",
-        "too_many_uploads": "Tienes demasiadas subidas sin terminar. Termina o cancela una primero."
+        "too_many_uploads": "Tienes demasiadas subidas sin terminar. Termina o cancela una primero.",
+        "quota_exceeded": "Has usado todo tu almacenamiento. Elimina algunos archivos para subir más."
     }
 }

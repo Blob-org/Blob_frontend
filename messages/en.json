@@ -131,6 +131,7 @@
         "upstream_unavailable": "The service is unavailable right now. Try again shortly.",
         "network": "Can't reach the server. Is api_gateway running?",
         "upload_expired": "That upload expired. Start it again.",
-        "too_many_uploads": "You have too many unfinished uploads. Finish or cancel one first."
+        "too_many_uploads": "You have too many unfinished uploads. Finish or cancel one first.",
+        "quota_exceeded": "You've used all your storage. Delete some files to upload more."
     }
 }
