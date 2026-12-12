@@ -65,7 +65,13 @@
         "loadFailed": "No se pudieron cargar tus archivos.",
         "uploadFailed": "Error al subir el archivo.",
         "downloadFailed": "No se pudo obtener un enlace de descarga.",
-        "deleteFailed": "No se pudo eliminar el archivo."
+        "deleteFailed": "No se pudo eliminar el archivo.",
+        "hashing": "Preparando {name}… {percent}%",
+        "uploadingPercent": "Subiendo {name}… {percent}%",
+        "paused": "En pausa: {name}, {percent}% enviado.",
+        "pause": "Pausar",
+        "resume": "Reanudar",
+        "cancel": "Cancelar"
     },
     "mfa": {
         "title": "Autenticación en dos pasos",
@@ -123,6 +129,8 @@
         "not_found": "Ese archivo ya no existe.",
         "storage_unavailable": "El almacenamiento no está disponible ahora. Inténtalo de nuevo en breve.",
         "upstream_unavailable": "El servicio no está disponible ahora. Inténtalo de nuevo en breve.",
-        "network": "No se puede conectar con el servidor. ¿Está en marcha api_gateway?"
+        "network": "No se puede conectar con el servidor. ¿Está en marcha api_gateway?",
+        "upload_expired": "Esa subida caducó. Vuelve a empezarla.",
+        "too_many_uploads": "Tienes demasiadas subidas sin terminar. Termina o cancela una primero."
     }
 }

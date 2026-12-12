@@ -65,7 +65,13 @@
         "loadFailed": "Deine Dateien konnten nicht geladen werden.",
         "uploadFailed": "Hochladen fehlgeschlagen.",
         "downloadFailed": "Download-Link konnte nicht erstellt werden.",
-        "deleteFailed": "Die Datei konnte nicht gelöscht werden."
+        "deleteFailed": "Die Datei konnte nicht gelöscht werden.",
+        "hashing": "{name} wird vorbereitet… {percent}%",
+        "uploadingPercent": "{name} wird hochgeladen… {percent}%",
+        "paused": "Pausiert: {name}, {percent}% gesendet.",
+        "pause": "Pausieren",
+        "resume": "Fortsetzen",
+        "cancel": "Abbrechen"
     },
     "mfa": {
         "title": "Zwei-Faktor-Authentifizierung",
@@ -123,6 +129,8 @@
         "not_found": "Diese Datei existiert nicht mehr.",
         "storage_unavailable": "Der Speicher ist gerade nicht verfügbar. Versuche es gleich noch einmal.",
         "upstream_unavailable": "Der Dienst ist gerade nicht verfügbar. Versuche es gleich noch einmal.",
-        "network": "Der Server ist nicht erreichbar. Läuft api_gateway?"
+        "network": "Der Server ist nicht erreichbar. Läuft api_gateway?",
+        "upload_expired": "Dieser Upload ist abgelaufen. Starte ihn neu.",
+        "too_many_uploads": "Du hast zu viele unfertige Uploads. Schließe zuerst einen ab oder brich ihn ab."
     }
 }

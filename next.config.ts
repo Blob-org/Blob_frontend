@@ -14,8 +14,9 @@ const nextConfig: NextConfig = {
         // a little more and let blob_storage answer 413 for anything bigger.
         proxyClientMaxBodySize: "30mb",
     },
-    // The browser only ever calls its own origin, so there's no CORS and the
-    // refresh cookie is first-party on any host the app is opened on.
+    // The browser calls its own origin for the API, so there's no CORS and
+    // the refresh cookie is first-party on any host the app is opened on.
+    // Only large-file parts go cross-origin, straight to S3 (ADR 0012).
     async rewrites() {
         return [
             { source: "/api/:path*", destination: `${gatewayUrl}/api/:path*` },
