@@ -23,8 +23,14 @@ export function formatDate(iso: string, locale = "en"): string {
     });
 }
 
-// Same default as blob_storage's MAX_UPLOAD_BYTES. The server still decides;
-// this only saves uploading a file that will be rejected.
+// Same default as blob_storage's MAX_UPLOAD_BYTES: files up to this go up
+// in one form POST, larger ones straight to S3 in parts. The server still
+// decides, and corrects the cutoff if it differs.
 export const MAX_UPLOAD_BYTES = Number(
     process.env.NEXT_PUBLIC_MAX_UPLOAD_BYTES ?? 25 * 1024 * 1024,
+);
+
+// Same default as blob_storage's MAX_MULTIPART_BYTES: the largest file.
+export const MAX_FILE_BYTES = Number(
+    process.env.NEXT_PUBLIC_MAX_FILE_BYTES ?? 5 * 1024 * 1024 * 1024,
 );

@@ -33,7 +33,8 @@ Both are read at **build time** (Next.js bakes them into the build), so restart 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `GATEWAY_URL` | `http://localhost:8080` (`http://gateway:8080` in Docker) | Where this server forwards `/api/*`. Only the Next.js server uses it; the browser never sees it. |
-| `NEXT_PUBLIC_MAX_UPLOAD_BYTES` | `26214400` (25 MB) | Size checked before uploading. Keep it equal to blob_storage's `MAX_UPLOAD_BYTES`; the server still enforces its own limit. |
+| `NEXT_PUBLIC_MAX_UPLOAD_BYTES` | `26214400` (25 MB) | Files up to this go up in one form POST; larger ones go straight to S3 in parts. Keep it equal to blob_storage's `MAX_UPLOAD_BYTES`; if they differ, the server's answer corrects it. |
+| `NEXT_PUBLIC_MAX_FILE_BYTES` | `5368709120` (5 GiB) | Largest file, checked before uploading. Keep it equal to blob_storage's `MAX_MULTIPART_BYTES`. |
 
 Run api_gateway with `TRUST_PROXY=true` (its compose file does), so it rate limits by the browser's address that this server forwards in `X-Forwarded-For` instead of by this server's address.
 

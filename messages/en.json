@@ -65,7 +65,13 @@
         "loadFailed": "Couldn't load your files.",
         "uploadFailed": "Upload failed.",
         "downloadFailed": "Couldn't get a download link.",
-        "deleteFailed": "Couldn't delete the file."
+        "deleteFailed": "Couldn't delete the file.",
+        "hashing": "Preparing {name}… {percent}%",
+        "uploadingPercent": "Uploading {name}… {percent}%",
+        "paused": "Paused: {name}, {percent}% sent.",
+        "pause": "Pause",
+        "resume": "Resume",
+        "cancel": "Cancel"
     },
     "mfa": {
         "title": "Two-factor authentication",
@@ -123,6 +129,8 @@
         "not_found": "That file doesn't exist anymore.",
         "storage_unavailable": "Storage is unavailable right now. Try again shortly.",
         "upstream_unavailable": "The service is unavailable right now. Try again shortly.",
-        "network": "Can't reach the server. Is api_gateway running?"
+        "network": "Can't reach the server. Is api_gateway running?",
+        "upload_expired": "That upload expired. Start it again.",
+        "too_many_uploads": "You have too many unfinished uploads. Finish or cancel one first."
     }
 }

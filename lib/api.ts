@@ -25,6 +25,25 @@ export type StoredFile = {
     createdAt: string;
 };
 
+// A direct-to-S3 multipart upload in progress (blob_storage ADR 0012).
+export type Upload = {
+    id: string;
+    fileId: string;
+    name: string;
+    size: number;
+    type: string;
+    sha256: string;
+    partSize: number;
+    partCount: number;
+    createdAt: string;
+    expiresAt: string;
+};
+
+export type UploadedPart = { partNumber: number; etag: string; size: number };
+
+// A presigned S3 URL for one PUT of exactly `size` bytes.
+export type PartUrl = { partNumber: number; size: number; url: string };
+
 export type DownloadLink = {
     url: string;
     expiresAt: string;
@@ -44,6 +63,8 @@ export class ApiError extends Error {
         // for it in the user's language (lib/errors.ts); `message` is the
         // server's English text.
         readonly code?: string,
+        // The rest of the error body, e.g. `maxUploadBytes`.
+        readonly details: Record<string, unknown> = {},
     ) {
         super(message);
         this.name = "ApiError";
@@ -84,6 +105,7 @@ export function createApi({
             response.status,
             body?.restart === true,
             typeof body?.code === "string" ? body.code : undefined,
+            body && typeof body === "object" ? body : {},
         );
     }
 
@@ -240,6 +262,67 @@ export function createApi({
                     body: form,
                 }),
             );
+        },
+
+        // For files over the form upload's limit. Answers 400 with
+        // `maxUploadBytes` when the file is small enough for uploadFile.
+        async startUpload(file: {
+            name: string;
+            size: number;
+            type: string;
+            sha256: string;
+        }): Promise<Upload> {
+            return json<Upload>(
+                await authed("/api/blob/uploads", jsonInit("POST", file)),
+            );
+        },
+
+        // Open uploads, from any device, so one can be resumed.
+        async listUploads(): Promise<Upload[]> {
+            const body = await json<{ uploads: Upload[] }>(
+                await authed("/api/blob/uploads"),
+            );
+            return body.uploads;
+        },
+
+        async listUploadParts(id: string): Promise<UploadedPart[]> {
+            const body = await json<{ parts: UploadedPart[] }>(
+                await authed(
+                    `/api/blob/uploads/${encodeURIComponent(id)}/parts`,
+                ),
+            );
+            return body.parts;
+        },
+
+        // At most 100 part numbers per call.
+        async presignParts(
+            id: string,
+            partNumbers: number[],
+        ): Promise<PartUrl[]> {
+            const body = await json<{ parts: PartUrl[] }>(
+                await authed(
+                    `/api/blob/uploads/${encodeURIComponent(id)}/parts`,
+                    jsonInit("POST", { partNumbers }),
+                ),
+            );
+            return body.parts;
+        },
+
+        async completeUpload(id: string): Promise<StoredFile> {
+            return json<StoredFile>(
+                await authed(
+                    `/api/blob/uploads/${encodeURIComponent(id)}/complete`,
+                    { method: "POST" },
+                ),
+            );
+        },
+
+        async abortUpload(id: string): Promise<void> {
+            const response = await authed(
+                `/api/blob/uploads/${encodeURIComponent(id)}`,
+                { method: "DELETE" },
+            );
+            if (!response.ok) throw await errorFrom(response);
         },
 
         async deleteFile(id: string): Promise<void> {

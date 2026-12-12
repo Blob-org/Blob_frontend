@@ -65,7 +65,13 @@
         "loadFailed": "Impossible de charger vos fichiers.",
         "uploadFailed": "L'envoi a échoué.",
         "downloadFailed": "Impossible d'obtenir un lien de téléchargement.",
-        "deleteFailed": "Impossible de supprimer le fichier."
+        "deleteFailed": "Impossible de supprimer le fichier.",
+        "hashing": "Préparation de {name}… {percent} %",
+        "uploadingPercent": "Envoi de {name}… {percent} %",
+        "paused": "En pause : {name}, {percent} % envoyé.",
+        "pause": "Pause",
+        "resume": "Reprendre",
+        "cancel": "Annuler"
     },
     "mfa": {
         "title": "Authentification à deux facteurs",
@@ -123,6 +129,8 @@
         "not_found": "Ce fichier n'existe plus.",
         "storage_unavailable": "Le stockage est indisponible pour le moment. Réessayez dans un instant.",
         "upstream_unavailable": "Le service est indisponible pour le moment. Réessayez dans un instant.",
-        "network": "Impossible de joindre le serveur. api_gateway est-il démarré ?"
+        "network": "Impossible de joindre le serveur. api_gateway est-il démarré ?",
+        "upload_expired": "Cet envoi a expiré. Recommencez-le.",
+        "too_many_uploads": "Vous avez trop d'envois inachevés. Terminez-en ou annulez-en un d'abord."
     }
 }

@@ -404,3 +404,12 @@ label.language select {
     margin-top: 0;
     padding: var(--spacing-xs) var(--spacing-sm);
 }
+
+.upload-progress {
+    margin-top: var(--spacing-sm);
+}
+
+.upload-progress progress {
+    width: 100%;
+    accent-color: var(--color-bg-accent);
+}

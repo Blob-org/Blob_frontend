@@ -7,6 +7,7 @@ export type ErrorCode = keyof typeof en.errors;
 
 // When the response has no code we know, e.g. a proxy's own error page.
 const BY_STATUS: Partial<Record<number, ErrorCode>> = {
+    410: "upload_expired",
     413: "file_too_large",
     429: "rate_limited",
     502: "upstream_unavailable",
