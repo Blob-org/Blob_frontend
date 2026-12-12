@@ -1,5 +1,5 @@
 import { createSHA256 } from "hash-wasm";
-import type { Api, PartUrl, StoredFile, Upload } from "./api";
+import type { Api, StoredFile, Upload } from "./api";
 import { ApiError } from "./api";
 
 // Large files go straight from the browser to S3 in parts (blob_storage ADR
@@ -30,7 +30,9 @@ export class UseFormUpload extends Error {
 }
 
 const HASH_CHUNK = 16 * 1024 * 1024;
-const PRESIGN_BATCH = 100;
+// Signed just before use: 16 parts of 16 MiB go well within a URL's 15
+// minutes on most connections, where 100 would not.
+const PRESIGN_BATCH = 16;
 const PARALLEL_PARTS = 4;
 const PART_RETRIES = 3;
 
@@ -217,7 +219,8 @@ export async function uploadInParts({
                 const data = file.slice(start, start + partSize);
                 for (let attempt = 0; ; attempt++) {
                     signal.throwIfAborted();
-                    const part = urls.get(partNumber) as PartUrl;
+                    const part = urls.get(partNumber);
+                    if (!part) throw new Error(`No URL for part ${partNumber}`);
                     try {
                         await putPart(
                             part.url,

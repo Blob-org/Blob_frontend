@@ -209,10 +209,13 @@ export function FilesPanel() {
             // the server refused in a way a retry can't change (too large,
             // invalid, size mismatch).
             const final =
-                caught instanceof ApiError &&
-                caught.status >= 400 &&
-                caught.status < 500 &&
-                ![401, 408, 409, 429].includes(caught.status);
+                (caught instanceof ApiError &&
+                    caught.status >= 400 &&
+                    caught.status < 500 &&
+                    ![401, 408, 409, 429].includes(caught.status)) ||
+                // Waiting won't free a slot; an open upload must end.
+                (caught instanceof ApiError &&
+                    caught.code === "too_many_uploads");
             setLarge((current) =>
                 final ? null : current && { ...current, paused: true },
             );
