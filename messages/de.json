@@ -131,6 +131,7 @@
         "upstream_unavailable": "Der Dienst ist gerade nicht verfügbar. Versuche es gleich noch einmal.",
         "network": "Der Server ist nicht erreichbar. Läuft api_gateway?",
         "upload_expired": "Dieser Upload ist abgelaufen. Starte ihn neu.",
-        "too_many_uploads": "Du hast zu viele unfertige Uploads. Schließe zuerst einen ab oder brich ihn ab."
+        "too_many_uploads": "Du hast zu viele unfertige Uploads. Schließe zuerst einen ab oder brich ihn ab.",
+        "quota_exceeded": "Dein Speicherplatz ist voll. Lösche einige Dateien, um mehr hochzuladen."
     }
 }

@@ -65,6 +65,17 @@ test("errorCode prefers the response's code, then its status", () => {
     expect(errorCode(new ApiError("File is larger than 5 bytes", 413))).toBe(
         "file_too_large",
     );
+    // Over the storage quota is a 413 too, but says so with its code.
+    expect(
+        errorCode(
+            new ApiError(
+                "Storage quota exceeded",
+                413,
+                false,
+                "quota_exceeded",
+            ),
+        ),
+    ).toBe("quota_exceeded");
     expect(errorCode(new ApiError("x", 400, false, "no_such_code"))).toBeNull();
     expect(errorCode(new TypeError("Failed to fetch"))).toBe("network");
 });

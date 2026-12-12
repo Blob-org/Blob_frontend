@@ -131,6 +131,7 @@
         "upstream_unavailable": "Le service est indisponible pour le moment. Réessayez dans un instant.",
         "network": "Impossible de joindre le serveur. api_gateway est-il démarré ?",
         "upload_expired": "Cet envoi a expiré. Recommencez-le.",
-        "too_many_uploads": "Vous avez trop d'envois inachevés. Terminez-en ou annulez-en un d'abord."
+        "too_many_uploads": "Vous avez trop d'envois inachevés. Terminez-en ou annulez-en un d'abord.",
+        "quota_exceeded": "Votre espace de stockage est plein. Supprimez des fichiers pour en envoyer d'autres."
     }
 }
