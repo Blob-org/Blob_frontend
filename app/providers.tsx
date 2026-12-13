@@ -22,7 +22,8 @@ type AuthContextValue = {
     login(email: string, password: string): Promise<{ mfaToken?: string }>;
     // The code step of a login with MFA. ApiError.restart means start over.
     completeMfa(mfaToken: string, code: string): Promise<void>;
-    register(email: string, password: string): Promise<void>;
+    // Whether the verification email went out.
+    register(email: string, password: string): Promise<{ emailSent: boolean }>;
     logout(): Promise<void>;
     // Deletes the account and all files; throws ApiError (e.g. wrong
     // password) and stays signed in if it fails.
@@ -75,13 +76,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setState({ status: "signedIn", user: await api.me() });
     }, []);
 
-    const register = useCallback(
-        async (email: string, password: string) => {
-            await api.register(email, password);
-            await login(email, password);
-        },
-        [login],
-    );
+    // No sign-in yet: the email has to be confirmed first.
+    const register = useCallback(async (email: string, password: string) => {
+        const { emailSent } = await api.register(email, password);
+        return { emailSent };
+    }, []);
 
     const logout = useCallback(async () => {
         await api.logout().catch(() => {});

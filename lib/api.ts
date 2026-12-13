@@ -185,9 +185,27 @@ export function createApi({
 
         refresh,
 
-        async register(email: string, password: string): Promise<User> {
-            return json<User>(
+        // Creates the account; it can't sign in until the email is
+        // confirmed with the link auth_service sends.
+        async register(
+            email: string,
+            password: string,
+        ): Promise<{ id: string; email: string; emailSent: boolean }> {
+            return json(
                 await postJson("/api/auth/register", { email, password }),
+            );
+        },
+
+        // The token from the link in the verification email.
+        async verifyEmail(token: string): Promise<void> {
+            await json(await postJson("/api/auth/verify-email", { token }));
+        },
+
+        // Always succeeds when the request got through, whether or not the
+        // address has an account, so it reveals nothing.
+        async resendVerification(email: string): Promise<void> {
+            await json(
+                await postJson("/api/auth/verify-email/resend", { email }),
             );
         },
 

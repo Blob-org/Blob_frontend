@@ -26,6 +26,15 @@
             "busy": "Konto wird erstellt…",
             "switchText": "Schon ein Konto?",
             "switchLink": "Anmelden"
+        },
+        "checkEmail": {
+            "title": "Prüfe deine E-Mails",
+            "body": "Wir haben einen Link an {email} geschickt. Öffne ihn, um deine Adresse zu bestätigen, und melde dich dann an.",
+            "notSent": "Dein Konto ist erstellt, aber die Bestätigungs-E-Mail an {email} konnte gerade nicht gesendet werden. Warte eine Minute und sende sie dann erneut.",
+            "resend": "E-Mail erneut senden",
+            "resending": "Wird gesendet…",
+            "resent": "Wenn zu dieser Adresse ein unbestätigtes Konto gehört, ist ein neuer Link unterwegs.",
+            "signIn": "Zurück zur Anmeldung"
         }
     },
     "mfaLogin": {
@@ -40,6 +49,13 @@
         "useRecovery": "Wiederherstellungscode verwenden",
         "back": "Zurück zur Anmeldung",
         "wrongRecovery": "Dieser Wiederherstellungscode ist falsch oder wurde bereits verwendet."
+    },
+    "verifyEmail": {
+        "title": "E-Mail bestätigen",
+        "checking": "Deine E-Mail-Adresse wird bestätigt…",
+        "done": "Deine E-Mail-Adresse ist bestätigt. Du kannst dich jetzt anmelden.",
+        "failedHint": "Versuche dich anzumelden. Ist deine Adresse noch nicht bestätigt, erfährst du dort, wie es weitergeht.",
+        "signIn": "Anmelden"
     },
     "home": {
         "title": "Deine Dateien",
@@ -132,6 +148,9 @@
         "network": "Der Server ist nicht erreichbar. Läuft api_gateway?",
         "upload_expired": "Dieser Upload ist abgelaufen. Starte ihn neu.",
         "too_many_uploads": "Du hast zu viele unfertige Uploads. Schließe zuerst einen ab oder brich ihn ab.",
-        "quota_exceeded": "Dein Speicherplatz ist voll. Lösche einige Dateien, um mehr hochzuladen."
+        "quota_exceeded": "Dein Speicherplatz ist voll. Lösche einige Dateien, um mehr hochzuladen.",
+        "email_not_verified": "Bestätige zuerst deine E-Mail-Adresse. Den Link findest du in deinem Posteingang.",
+        "verification_expired": "Diese Registrierung wurde nicht innerhalb von 24 Stunden bestätigt. Registriere dich erneut mit derselben Adresse.",
+        "invalid_verification_link": "Dieser Link ist ungültig, wurde schon verwendet oder ist abgelaufen."
     }
 }

@@ -26,6 +26,15 @@
             "busy": "Creating account…",
             "switchText": "Already have an account?",
             "switchLink": "Sign in"
+        },
+        "checkEmail": {
+            "title": "Check your email",
+            "body": "We sent a link to {email}. Open it to confirm your address, then sign in.",
+            "notSent": "Your account is created, but we couldn't send the confirmation email to {email} just now. Wait a minute, then send it again.",
+            "resend": "Send the email again",
+            "resending": "Sending…",
+            "resent": "If that address has an unconfirmed account, a new link is on its way.",
+            "signIn": "Back to sign in"
         }
     },
     "mfaLogin": {
@@ -40,6 +49,13 @@
         "useRecovery": "Use a recovery code",
         "back": "Back to sign in",
         "wrongRecovery": "That recovery code is wrong or was already used."
+    },
+    "verifyEmail": {
+        "title": "Confirm your email",
+        "checking": "Confirming your email address…",
+        "done": "Your email address is confirmed. You can sign in now.",
+        "failedHint": "Try signing in. If your address isn't confirmed yet, you'll be told what to do next.",
+        "signIn": "Sign in"
     },
     "home": {
         "title": "Your files",
@@ -132,6 +148,9 @@
         "network": "Can't reach the server. Is api_gateway running?",
         "upload_expired": "That upload expired. Start it again.",
         "too_many_uploads": "You have too many unfinished uploads. Finish or cancel one first.",
-        "quota_exceeded": "You've used all your storage. Delete some files to upload more."
+        "quota_exceeded": "You've used all your storage. Delete some files to upload more.",
+        "email_not_verified": "Confirm your email address first. Check your inbox for the link.",
+        "verification_expired": "This sign-up wasn't confirmed within 24 hours. Sign up again with the same address.",
+        "invalid_verification_link": "This link is invalid, was already used or has expired."
     }
 }
