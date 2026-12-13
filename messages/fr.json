@@ -126,8 +126,10 @@
     },
     "errors": {
         "rate_limited": "Trop de tentatives. Patientez une minute et réessayez.",
+        "login_backoff": "Trop de mots de passe incorrects pour ce compte. Patientez quelques minutes et réessayez.",
         "invalid_email": "Utilisez un e-mail valide et un mot de passe de 8 à 256 caractères.",
         "invalid_password_length": "Utilisez un e-mail valide et un mot de passe de 8 à 256 caractères.",
+        "password_breached": "Ce mot de passe est apparu dans une fuite de données, il n'est donc pas sûr. Choisissez-en un autre.",
         "email_taken": "Un compte existe déjà avec cet e-mail.",
         "invalid_credentials": "E-mail ou mot de passe incorrect.",
         "mfa_token_expired": "Votre connexion a expiré. Saisissez à nouveau votre mot de passe.",

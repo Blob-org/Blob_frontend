@@ -126,8 +126,10 @@
     },
     "errors": {
         "rate_limited": "Too many attempts. Wait a minute and try again.",
+        "login_backoff": "Too many wrong passwords for this account. Wait a few minutes and try again.",
         "invalid_email": "Use a valid email and a password of 8 to 256 characters.",
         "invalid_password_length": "Use a valid email and a password of 8 to 256 characters.",
+        "password_breached": "This password has appeared in a data breach, so it isn't safe. Choose a different one.",
         "email_taken": "An account with this email already exists.",
         "invalid_credentials": "Wrong email or password.",
         "mfa_token_expired": "Your sign-in expired. Enter your password again.",
