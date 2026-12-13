@@ -26,6 +26,15 @@
             "busy": "Création du compte…",
             "switchText": "Vous avez déjà un compte ?",
             "switchLink": "Se connecter"
+        },
+        "checkEmail": {
+            "title": "Vérifiez vos e-mails",
+            "body": "Nous avons envoyé un lien à {email}. Ouvrez-le pour confirmer votre adresse, puis connectez-vous.",
+            "notSent": "Votre compte est créé, mais l'e-mail de confirmation n'a pas pu être envoyé à {email} pour le moment. Attendez une minute, puis renvoyez-le.",
+            "resend": "Renvoyer l'e-mail",
+            "resending": "Envoi…",
+            "resent": "Si cette adresse a un compte non confirmé, un nouveau lien est en route.",
+            "signIn": "Retour à la connexion"
         }
     },
     "mfaLogin": {
@@ -40,6 +49,13 @@
         "useRecovery": "Utiliser un code de récupération",
         "back": "Retour à la connexion",
         "wrongRecovery": "Ce code de récupération est incorrect ou a déjà été utilisé."
+    },
+    "verifyEmail": {
+        "title": "Confirmez votre e-mail",
+        "checking": "Confirmation de votre adresse e-mail…",
+        "done": "Votre adresse e-mail est confirmée. Vous pouvez vous connecter.",
+        "failedHint": "Essayez de vous connecter. Si votre adresse n'est pas encore confirmée, nous vous dirons quoi faire.",
+        "signIn": "Se connecter"
     },
     "home": {
         "title": "Vos fichiers",
@@ -132,6 +148,9 @@
         "network": "Impossible de joindre le serveur. api_gateway est-il démarré ?",
         "upload_expired": "Cet envoi a expiré. Recommencez-le.",
         "too_many_uploads": "Vous avez trop d'envois inachevés. Terminez-en ou annulez-en un d'abord.",
-        "quota_exceeded": "Votre espace de stockage est plein. Supprimez des fichiers pour en envoyer d'autres."
+        "quota_exceeded": "Votre espace de stockage est plein. Supprimez des fichiers pour en envoyer d'autres.",
+        "email_not_verified": "Confirmez d'abord votre adresse e-mail. Le lien se trouve dans votre boîte de réception.",
+        "verification_expired": "Cette inscription n'a pas été confirmée dans les 24 heures. Inscrivez-vous à nouveau avec la même adresse.",
+        "invalid_verification_link": "Ce lien n'est pas valide, a déjà été utilisé ou a expiré."
     }
 }

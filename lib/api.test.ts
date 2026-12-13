@@ -361,3 +361,44 @@ test("errors carry the server's code when it sends one", async () => {
     expect(error.code).toBe("invalid_credentials");
     expect(error.message).toBe("Invalid email or password");
 });
+
+test("sign-up leaves the user signed out until the email is confirmed", async () => {
+    const { fetch, calls } = fakeFetch([
+        () =>
+            Response.json(
+                {
+                    id: "u1",
+                    email: "me@example.com",
+                    verificationRequired: true,
+                    emailSent: true,
+                },
+                { status: 201 },
+            ),
+        ok({ verified: true }),
+        () => Response.json({ accepted: true }, { status: 202 }),
+        status(403, {
+            error: "Confirm your email address first",
+            code: "email_not_verified",
+        }),
+    ]);
+    const api = createApi({ baseUrl: "http://gw", fetch });
+
+    expect(
+        (await api.register("me@example.com", "password123")).emailSent,
+    ).toBe(true);
+    expect(api.isSignedIn).toBe(false);
+
+    await api.verifyEmail("tok");
+    expect(calls[1]?.url).toBe("http://gw/api/auth/verify-email");
+    expect(JSON.parse(String(calls[1]?.init.body))).toEqual({ token: "tok" });
+
+    await api.resendVerification("me@example.com");
+    expect(calls[2]?.url).toBe("http://gw/api/auth/verify-email/resend");
+
+    const refused = await api
+        .login("me@example.com", "password123")
+        .catch((error) => error);
+    expect(refused).toBeInstanceOf(ApiError);
+    expect(refused.code).toBe("email_not_verified");
+    expect(api.isSignedIn).toBe(false);
+});

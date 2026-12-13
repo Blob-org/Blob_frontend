@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useState } from "react";
 import { useAuth } from "@/app/providers";
-import { errorCode } from "@/lib/errors";
+import { api } from "@/lib/api";
+import { type ErrorCode, errorCode } from "@/lib/errors";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MfaCodeForm } from "./MfaCodeForm";
 import { useErrorText } from "./useErrorText";
@@ -21,6 +22,13 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     const [busy, setBusy] = useState(false);
     // Set when the password was right and MFA needs a code next.
     const [mfaToken, setMfaToken] = useState<string | null>(null);
+    // The address a confirmation link was sent to, after signing up.
+    const [sentTo, setSentTo] = useState<{
+        email: string;
+        emailSent: boolean;
+    } | null>(null);
+    // The address of a sign-in refused because it isn't confirmed yet.
+    const [unverified, setUnverified] = useState<string | null>(null);
 
     useEffect(() => {
         if (auth.state.status === "signedIn") router.replace("/");
@@ -33,18 +41,41 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         const password = String(form.get("password"));
         setBusy(true);
         setError(null);
+        setUnverified(null);
         try {
             if (mode === "login") {
                 const { mfaToken } = await auth.login(email, password);
                 if (mfaToken) setMfaToken(mfaToken);
             } else {
-                await auth.register(email, password);
+                const { emailSent } = await auth.register(email, password);
+                setSentTo({ email, emailSent });
             }
         } catch (caught) {
-            setError(errorText(errorCode(caught) ?? "internal_error"));
+            const code: ErrorCode = errorCode(caught) ?? "internal_error";
+            if (code === "email_not_verified") setUnverified(email);
+            setError(errorText(code));
         } finally {
             setBusy(false);
         }
+    }
+
+    if (sentTo) {
+        return (
+            <main className="auth-page">
+                <div className="card auth-card">
+                    <h1>{t("checkEmail.title")}</h1>
+                    <p>
+                        {sentTo.emailSent
+                            ? t("checkEmail.body", { email: sentTo.email })
+                            : t("checkEmail.notSent", { email: sentTo.email })}
+                    </p>
+                    <ResendButton email={sentTo.email} />
+                    <p className="muted">
+                        <Link href="/login">{t("checkEmail.signIn")}</Link>
+                    </p>
+                </div>
+            </main>
+        );
     }
 
     if (mfaToken) {
@@ -94,6 +125,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                         {error}
                     </p>
                 )}
+                {unverified && (
+                    <ResendButton key={unverified} email={unverified} />
+                )}
                 <button type="submit" disabled={busy}>
                     {busy ? t(`${mode}.busy`) : t(`${mode}.submit`)}
                 </button>
@@ -106,5 +140,48 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 <LanguageSwitcher />
             </form>
         </main>
+    );
+}
+
+// Asks auth_service for a new confirmation link. The answer is the same
+// whether or not the address has an account, so this just says it's sent.
+function ResendButton({ email }: { email: string }) {
+    const t = useTranslations("auth.checkEmail");
+    const errorText = useErrorText();
+    const [state, setState] = useState<"idle" | "busy" | "sent">("idle");
+    const [error, setError] = useState<string | null>(null);
+
+    async function resend() {
+        setState("busy");
+        setError(null);
+        try {
+            await api.resendVerification(email);
+            setState("sent");
+        } catch (caught) {
+            setError(errorText(errorCode(caught) ?? "internal_error"));
+            setState("idle");
+        }
+    }
+
+    return (
+        <>
+            {state === "sent" ? (
+                <p role="status">{t("resent")}</p>
+            ) : (
+                <button
+                    type="button"
+                    className="secondary"
+                    onClick={resend}
+                    disabled={state === "busy"}
+                >
+                    {state === "busy" ? t("resending") : t("resend")}
+                </button>
+            )}
+            {error && (
+                <p className="error" role="alert">
+                    {error}
+                </p>
+            )}
+        </>
     );
 }
