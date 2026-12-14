@@ -52,9 +52,12 @@
     },
     "verifyEmail": {
         "title": "Confirm your email",
+        "askPassword": "Enter the password you chose when you signed up to confirm this address.",
+        "submit": "Confirm",
+        "notYou": "Didn't sign up yourself? Don't enter anything here. The sign-up expires within 24 hours, and then you can create your own account with this address.",
         "checking": "Confirming your email address…",
         "done": "Your email address is confirmed. You can sign in now.",
-        "failedHint": "Try signing in. If your address isn't confirmed yet, you'll be told what to do next.",
+        "failedHint": "Open the link from the email again (it works until it's used or expires), or try signing in: if your address isn't confirmed yet, you'll be told what to do next.",
         "signIn": "Sign in"
     },
     "home": {

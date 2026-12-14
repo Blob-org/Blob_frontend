@@ -388,9 +388,12 @@ test("sign-up leaves the user signed out until the email is confirmed", async ()
     ).toBe(true);
     expect(api.isSignedIn).toBe(false);
 
-    await api.verifyEmail("tok");
+    await api.verifyEmail("tok", "password123");
     expect(calls[1]?.url).toBe("http://gw/api/auth/verify-email");
-    expect(JSON.parse(String(calls[1]?.init.body))).toEqual({ token: "tok" });
+    expect(JSON.parse(String(calls[1]?.init.body))).toEqual({
+        token: "tok",
+        password: "password123",
+    });
 
     await api.resendVerification("me@example.com");
     expect(calls[2]?.url).toBe("http://gw/api/auth/verify-email/resend");
