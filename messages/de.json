@@ -126,8 +126,10 @@
     },
     "errors": {
         "rate_limited": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+        "login_backoff": "Zu viele falsche Passwörter für dieses Konto. Warte ein paar Minuten und versuche es erneut.",
         "invalid_email": "Verwende eine gültige E-Mail-Adresse und ein Passwort mit 8 bis 256 Zeichen.",
         "invalid_password_length": "Verwende eine gültige E-Mail-Adresse und ein Passwort mit 8 bis 256 Zeichen.",
+        "password_breached": "Dieses Passwort ist in einem Datenleck aufgetaucht und daher nicht sicher. Wähle ein anderes.",
         "email_taken": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
         "invalid_credentials": "E-Mail oder Passwort ist falsch.",
         "mfa_token_expired": "Deine Anmeldung ist abgelaufen. Gib dein Passwort erneut ein.",

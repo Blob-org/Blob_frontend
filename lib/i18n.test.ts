@@ -61,6 +61,10 @@ test("errorCode prefers the response's code, then its status", () => {
         "wrong_password",
     );
     // The English text alone means nothing to the UI.
+    // The code wins over the status fallback (429 -> rate_limited).
+    expect(errorCode(new ApiError("x", 429, false, "login_backoff"))).toBe(
+        "login_backoff",
+    );
     expect(errorCode(new ApiError("Invalid code", 401))).toBeNull();
     expect(errorCode(new ApiError("File is larger than 5 bytes", 413))).toBe(
         "file_too_large",
