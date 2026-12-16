@@ -18,7 +18,8 @@
             "submit": "Anmelden",
             "busy": "Anmeldung läuft…",
             "switchText": "Noch kein Konto?",
-            "switchLink": "Jetzt erstellen"
+            "switchLink": "Jetzt erstellen",
+            "forgot": "Passwort vergessen?"
         },
         "register": {
             "title": "Konto erstellen",
@@ -153,6 +154,27 @@
         "quota_exceeded": "Dein Speicherplatz ist voll. Lösche einige Dateien, um mehr hochzuladen.",
         "email_not_verified": "Bestätige zuerst deine E-Mail-Adresse. Den Link findest du in deinem Posteingang.",
         "verification_expired": "Diese Registrierung wurde nicht innerhalb von 24 Stunden bestätigt. Registriere dich erneut mit derselben Adresse.",
-        "invalid_verification_link": "Dieser Link ist ungültig, wurde schon verwendet oder ist abgelaufen."
+        "invalid_verification_link": "Dieser Link ist ungültig, wurde schon verwendet oder ist abgelaufen.",
+        "invalid_reset_link": "Dieser Link zum Zurücksetzen ist ungültig, wurde schon verwendet oder ist abgelaufen. Fordere einen neuen an."
+    },
+    "forgotPassword": {
+        "title": "Passwort zurücksetzen",
+        "intro": "Gib die E-Mail-Adresse deines Kontos ein. Wir schicken dir einen Link, mit dem du ein neues Passwort wählst.",
+        "submit": "Link senden",
+        "busy": "Wird gesendet…",
+        "sent": "Wenn es zu {email} ein Konto gibt, ist ein Link zum Zurücksetzen unterwegs. Er funktioniert einmal und eine Stunde lang.",
+        "signIn": "Zurück zur Anmeldung"
+    },
+    "resetPassword": {
+        "title": "Neues Passwort wählen",
+        "newPassword": "Neues Passwort",
+        "confirm": "Neues Passwort wiederholen",
+        "mismatch": "Die beiden Passwörter stimmen nicht überein.",
+        "submit": "Passwort speichern",
+        "busy": "Wird gespeichert…",
+        "done": "Dein Passwort ist geändert und du bist auf allen Geräten abgemeldet. Melde dich mit dem neuen Passwort an.",
+        "missingToken": "Diese Seite braucht den Link aus der E-Mail zum Zurücksetzen.",
+        "requestNew": "Neuen Link anfordern",
+        "signIn": "Anmelden"
     }
 }

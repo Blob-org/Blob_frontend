@@ -209,6 +209,20 @@ export function createApi({
             );
         },
 
+        // Always succeeds when the request got through, whether or not the
+        // address has an account, so it reveals nothing.
+        async forgotPassword(email: string): Promise<void> {
+            await json(await postJson("/api/auth/password/forgot", { email }));
+        },
+
+        // Sets a new password with the token from the reset email. Signs the
+        // account out everywhere; the user signs in again afterwards.
+        async resetPassword(token: string, password: string): Promise<void> {
+            await json(
+                await postJson("/api/auth/password/reset", { token, password }),
+            );
+        },
+
         async login(email: string, password: string): Promise<LoginResult> {
             const body = await json<
                 | { accessToken: string }

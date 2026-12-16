@@ -18,7 +18,8 @@
             "submit": "Iniciar sesión",
             "busy": "Iniciando sesión…",
             "switchText": "¿Aún no tienes cuenta?",
-            "switchLink": "Crea una"
+            "switchLink": "Crea una",
+            "forgot": "¿Olvidaste tu contraseña?"
         },
         "register": {
             "title": "Crear una cuenta",
@@ -153,6 +154,27 @@
         "quota_exceeded": "Has usado todo tu almacenamiento. Elimina algunos archivos para subir más.",
         "email_not_verified": "Primero confirma tu dirección de correo. Busca el enlace en tu bandeja de entrada.",
         "verification_expired": "Este registro no se confirmó en 24 horas. Vuelve a registrarte con la misma dirección.",
-        "invalid_verification_link": "Este enlace no es válido, ya se usó o ha caducado."
+        "invalid_verification_link": "Este enlace no es válido, ya se usó o ha caducado.",
+        "invalid_reset_link": "Este enlace para restablecer la contraseña no es válido, ya se usó o ha caducado. Pide uno nuevo."
+    },
+    "forgotPassword": {
+        "title": "Restablece tu contraseña",
+        "intro": "Escribe el correo de tu cuenta y te enviaremos un enlace para elegir una contraseña nueva.",
+        "submit": "Enviar enlace",
+        "busy": "Enviando…",
+        "sent": "Si {email} tiene una cuenta, va en camino un enlace para restablecer su contraseña. Funciona una vez, durante una hora.",
+        "signIn": "Volver a iniciar sesión"
+    },
+    "resetPassword": {
+        "title": "Elige una contraseña nueva",
+        "newPassword": "Contraseña nueva",
+        "confirm": "Repite la contraseña nueva",
+        "mismatch": "Las dos contraseñas no coinciden.",
+        "submit": "Guardar contraseña",
+        "busy": "Guardando…",
+        "done": "Tu contraseña se cambió y se cerró la sesión en todos tus dispositivos. Inicia sesión con la contraseña nueva.",
+        "missingToken": "Esta página necesita el enlace del correo para restablecer la contraseña.",
+        "requestNew": "Pedir un enlace nuevo",
+        "signIn": "Iniciar sesión"
     }
 }
