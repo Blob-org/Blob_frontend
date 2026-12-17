@@ -52,9 +52,12 @@
     },
     "verifyEmail": {
         "title": "E-Mail bestätigen",
+        "askPassword": "Gib das Passwort ein, das du bei der Registrierung gewählt hast, um diese Adresse zu bestätigen.",
+        "submit": "Bestätigen",
+        "notYou": "Du hast dich nicht selbst registriert? Gib hier nichts ein. Die Registrierung verfällt innerhalb von 24 Stunden, danach kannst du mit dieser Adresse ein eigenes Konto anlegen.",
         "checking": "Deine E-Mail-Adresse wird bestätigt…",
         "done": "Deine E-Mail-Adresse ist bestätigt. Du kannst dich jetzt anmelden.",
-        "failedHint": "Versuche dich anzumelden. Ist deine Adresse noch nicht bestätigt, erfährst du dort, wie es weitergeht.",
+        "failedHint": "Öffne den Link aus der E-Mail noch einmal (er gilt, bis er verwendet wird oder abläuft), oder versuche dich anzumelden: Ist deine Adresse noch nicht bestätigt, erfährst du dort, wie es weitergeht.",
         "signIn": "Anmelden"
     },
     "home": {

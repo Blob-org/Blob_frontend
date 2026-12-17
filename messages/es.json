@@ -52,9 +52,12 @@
     },
     "verifyEmail": {
         "title": "Confirma tu correo",
+        "askPassword": "Introduce la contraseña que elegiste al registrarte para confirmar esta dirección.",
+        "submit": "Confirmar",
+        "notYou": "¿No te registraste tú? No introduzcas nada aquí. El registro caduca en 24 horas y después podrás crear tu propia cuenta con esta dirección.",
         "checking": "Confirmando tu dirección de correo…",
         "done": "Tu dirección de correo está confirmada. Ya puedes iniciar sesión.",
-        "failedHint": "Intenta iniciar sesión. Si tu dirección aún no está confirmada, te diremos qué hacer.",
+        "failedHint": "Vuelve a abrir el enlace del correo (funciona hasta que se usa o caduca) o intenta iniciar sesión: si tu dirección aún no está confirmada, te diremos qué hacer.",
         "signIn": "Iniciar sesión"
     },
     "home": {

@@ -196,9 +196,12 @@ export function createApi({
             );
         },
 
-        // The token from the link in the verification email.
-        async verifyEmail(token: string): Promise<void> {
-            await json(await postJson("/api/auth/verify-email", { token }));
+        // The token from the link in the verification email, with the
+        // password chosen at sign-up: auth_service won't confirm without it.
+        async verifyEmail(token: string, password: string): Promise<void> {
+            await json(
+                await postJson("/api/auth/verify-email", { token, password }),
+            );
         },
 
         // Always succeeds when the request got through, whether or not the

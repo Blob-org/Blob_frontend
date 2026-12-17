@@ -52,9 +52,12 @@
     },
     "verifyEmail": {
         "title": "Confirmez votre e-mail",
+        "askPassword": "Saisissez le mot de passe choisi lors de l'inscription pour confirmer cette adresse.",
+        "submit": "Confirmer",
+        "notYou": "Vous ne vous êtes pas inscrit vous-même ? Ne saisissez rien ici. L'inscription expire sous 24 heures, puis vous pourrez créer votre propre compte avec cette adresse.",
         "checking": "Confirmation de votre adresse e-mail…",
         "done": "Votre adresse e-mail est confirmée. Vous pouvez vous connecter.",
-        "failedHint": "Essayez de vous connecter. Si votre adresse n'est pas encore confirmée, nous vous dirons quoi faire.",
+        "failedHint": "Rouvrez le lien de l'e-mail (il fonctionne jusqu'à ce qu'il soit utilisé ou expire), ou essayez de vous connecter : si votre adresse n'est pas encore confirmée, nous vous dirons quoi faire.",
         "signIn": "Se connecter"
     },
     "home": {
