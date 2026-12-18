@@ -21,6 +21,10 @@ RUN bun run build
 
 FROM node:24-alpine
 
+# Pull in Alpine security fixes the base image predates (as the other
+# services do); the Trivy scan fails on fixable HIGH/CRITICAL OS packages.
+RUN apk upgrade --no-cache
+
 # The standalone server only needs `node`. npm, yarn and corepack ship with
 # the image and carry their own CVEs, so remove them.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
