@@ -19,7 +19,7 @@ ENV GATEWAY_URL=$GATEWAY_URL \
     NEXT_TELEMETRY_DISABLED=1
 RUN bun run build
 
-FROM node:24-alpine
+FROM node:25-alpine
 
 # Pull in Alpine security fixes the base image predates (as the other
 # services do); the Trivy scan fails on fixable HIGH/CRITICAL OS packages.
