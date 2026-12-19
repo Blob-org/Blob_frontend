@@ -18,7 +18,8 @@
             "submit": "Sign in",
             "busy": "Signing in…",
             "switchText": "No account yet?",
-            "switchLink": "Create one"
+            "switchLink": "Create one",
+            "forgot": "Forgot your password?"
         },
         "register": {
             "title": "Create an account",
@@ -156,6 +157,27 @@
         "quota_exceeded": "You've used all your storage. Delete some files to upload more.",
         "email_not_verified": "Confirm your email address first. Check your inbox for the link.",
         "verification_expired": "This sign-up wasn't confirmed within 24 hours. Sign up again with the same address.",
-        "invalid_verification_link": "This link is invalid, was already used or has expired."
+        "invalid_verification_link": "This link is invalid, was already used or has expired.",
+        "invalid_reset_link": "This password reset link is invalid, was already used or has expired. Ask for a new one."
+    },
+    "forgotPassword": {
+        "title": "Reset your password",
+        "intro": "Enter your account's email address and we'll send you a link to choose a new password.",
+        "submit": "Send reset link",
+        "busy": "Sending…",
+        "sent": "If {email} has an account, a link to reset its password is on its way. It works once, for an hour.",
+        "signIn": "Back to sign in"
+    },
+    "resetPassword": {
+        "title": "Choose a new password",
+        "newPassword": "New password",
+        "confirm": "Repeat the new password",
+        "mismatch": "The two passwords don't match.",
+        "submit": "Set new password",
+        "busy": "Saving…",
+        "done": "Your password is changed and you're signed out on every device. Sign in with the new password.",
+        "missingToken": "This page needs the link from the password reset email.",
+        "requestNew": "Ask for a new link",
+        "signIn": "Sign in"
     }
 }

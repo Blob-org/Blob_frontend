@@ -405,3 +405,35 @@ test("sign-up leaves the user signed out until the email is confirmed", async ()
     expect(refused.code).toBe("email_not_verified");
     expect(api.isSignedIn).toBe(false);
 });
+
+test("forgot and reset password call auth_service and sign nobody in", async () => {
+    const { fetch, calls } = fakeFetch([
+        () => Response.json({ accepted: true }, { status: 202 }),
+        ok({ reset: true }),
+        status(400, {
+            error: "This password reset link is invalid, used or expired. Ask for a new one",
+            code: "invalid_reset_link",
+        }),
+    ]);
+    const api = createApi({ baseUrl: "http://gw", fetch });
+
+    await api.forgotPassword("me@example.com");
+    expect(calls[0]?.url).toBe("http://gw/api/auth/password/forgot");
+    expect(JSON.parse(String(calls[0]?.init.body))).toEqual({
+        email: "me@example.com",
+    });
+
+    await api.resetPassword("tok", "new passphrase");
+    expect(calls[1]?.url).toBe("http://gw/api/auth/password/reset");
+    expect(JSON.parse(String(calls[1]?.init.body))).toEqual({
+        token: "tok",
+        password: "new passphrase",
+    });
+    expect(api.isSignedIn).toBe(false);
+
+    const refused = await api
+        .resetPassword("tok", "new passphrase")
+        .catch((error) => error);
+    expect(refused).toBeInstanceOf(ApiError);
+    expect(refused.code).toBe("invalid_reset_link");
+});

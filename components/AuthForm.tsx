@@ -128,6 +128,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 {unverified && (
                     <ResendButton key={unverified} email={unverified} />
                 )}
+                {mode === "login" && (
+                    <p className="muted">
+                        <Link href="/forgot-password">{t("login.forgot")}</Link>
+                    </p>
+                )}
                 <button type="submit" disabled={busy}>
                     {busy ? t(`${mode}.busy`) : t(`${mode}.submit`)}
                 </button>

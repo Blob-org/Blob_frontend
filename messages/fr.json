@@ -18,7 +18,8 @@
             "submit": "Se connecter",
             "busy": "Connexion…",
             "switchText": "Pas encore de compte ?",
-            "switchLink": "Créez-en un"
+            "switchLink": "Créez-en un",
+            "forgot": "Mot de passe oublié ?"
         },
         "register": {
             "title": "Créer un compte",
@@ -156,6 +157,27 @@
         "quota_exceeded": "Votre espace de stockage est plein. Supprimez des fichiers pour en envoyer d'autres.",
         "email_not_verified": "Confirmez d'abord votre adresse e-mail. Le lien se trouve dans votre boîte de réception.",
         "verification_expired": "Cette inscription n'a pas été confirmée dans les 24 heures. Inscrivez-vous à nouveau avec la même adresse.",
-        "invalid_verification_link": "Ce lien n'est pas valide, a déjà été utilisé ou a expiré."
+        "invalid_verification_link": "Ce lien n'est pas valide, a déjà été utilisé ou a expiré.",
+        "invalid_reset_link": "Ce lien de réinitialisation n'est pas valide, a déjà été utilisé ou a expiré. Demandez-en un nouveau."
+    },
+    "forgotPassword": {
+        "title": "Réinitialiser votre mot de passe",
+        "intro": "Saisissez l'adresse e-mail de votre compte : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+        "submit": "Envoyer le lien",
+        "busy": "Envoi…",
+        "sent": "Si {email} a un compte, un lien de réinitialisation est en route. Il fonctionne une fois, pendant une heure.",
+        "signIn": "Retour à la connexion"
+    },
+    "resetPassword": {
+        "title": "Choisissez un nouveau mot de passe",
+        "newPassword": "Nouveau mot de passe",
+        "confirm": "Répétez le nouveau mot de passe",
+        "mismatch": "Les deux mots de passe ne correspondent pas.",
+        "submit": "Enregistrer le mot de passe",
+        "busy": "Enregistrement…",
+        "done": "Votre mot de passe est modifié et vous êtes déconnecté sur tous vos appareils. Connectez-vous avec le nouveau mot de passe.",
+        "missingToken": "Cette page a besoin du lien de l'e-mail de réinitialisation.",
+        "requestNew": "Demander un nouveau lien",
+        "signIn": "Se connecter"
     }
 }
