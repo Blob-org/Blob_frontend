@@ -92,7 +92,7 @@ export function FilesPanel() {
     }, [report, t]);
 
     useEffect(() => {
-        load();
+        void load(); // reports its own errors
     }, [load]);
 
     // `fellBack` is set when the other path sent the file here, so a hop
@@ -130,7 +130,7 @@ export function FilesPanel() {
         const previous = current.current;
         // Hides Resume while waiting, so it can't be queued twice.
         setLarge((current) => current && { ...current, paused: false });
-        if (previous?.done) {
+        if (previous) {
             await previous.done;
             if (previous.completed) return;
         }
@@ -366,7 +366,7 @@ export function FilesPanel() {
                                 className="secondary"
                                 onClick={() => {
                                     setError(null);
-                                    uploadLarge(large.file, large.sha256);
+                                    void uploadLarge(large.file, large.sha256);
                                 }}
                             >
                                 {t("resume")}
